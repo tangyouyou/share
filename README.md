@@ -1,6 +1,6 @@
 # Wei.zhong 技术分享资料
 
-本仓库收录三份 Wei.zhong 技术分享材料。
+本仓库收录四份 Wei.zhong 技术分享材料。
 
 ## 分享主题
 
@@ -21,3 +21,9 @@
 [在浏览器中预览 MySQL 存储优化分享](https://tangyouyou.github.io/share/mysql-storage.html) · [打开 PDF 文件](https://tangyouyou.github.io/share/Supply%20Chain%20MySQL%20%E5%AD%98%E5%82%A8%E4%BC%98%E5%8C%96%E5%88%86%E4%BA%AB.pdf)
 
 从存储治理指标和跨团队协作出发，介绍冷热数据隔离与归档、碎片整理、MiniDB、压缩和字段级优化等治理方法。
+
+### 4. LLM、RAG 与 Agent 原理入门
+
+[在浏览器中查看 LLM、RAG 与 Agent 原理入门](https://tangyouyou.github.io/share/LLM%E3%80%81RAG%20%E4%B8%8E%20Agent%20%E5%8E%9F%E7%90%86%E5%85%A5%E9%97%A8.html#1)
+
+用统一示例讲解 LLM、RAG、Workflow 与 Agent 的分工，涵盖 LLM 训练与生成、RAG 检索与重排、Agent 工具调用循环，以及强化学习和奖励设计。

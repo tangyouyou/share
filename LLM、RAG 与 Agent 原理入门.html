@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<!-- saved from url=(0117)https://de.shopee.io/api/platform/agent_task/v1/sandbox_proxy/task/2130155838510596096/port/8182/llm_rag_agent.html#1 -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM、RAG 与 Agent 原理入门 v1</title>
+<style>
+:root{
+  --bg:#e9e9e9; --panel:#ffffff; --ink:#222222; --muted:#666666; --line:#cfcfcf;
+  --accent:#EE4D2D; --accent-soft:#FDEEEA; --warn-soft:#FFF6F2;
+  --navy:#26357F; --navy-soft:#EEF1FA; --blue:#2F5BD0; --green:#3D9970; --green-soft:#E6F5EC;
+  --amber:#E6A23C; --amber-soft:#FDECD3;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:960px;height:540px;background:#fff;transform-origin:center center;transform:translate(-50%,-50%) scale(var(--k,1));box-shadow:0 2px 18px rgba(0,0,0,.18);overflow:hidden}
+.deck{position:absolute;inset:0}
+.slide{position:absolute;inset:0;display:none;padding:0 36px 40px;overflow:hidden}
+.slide.active{display:flex;flex-direction:column}
+
+/* header */
+.hd{flex:none;display:flex;align-items:center;gap:10px;height:40px;margin-top:16px;border-bottom:2px solid var(--accent)}
+.hd .sec,.hd .ttl{font-size:22px;font-weight:700;color:var(--accent);white-space:nowrap}
+.hd .sep{width:1.5px;height:20px;background:var(--accent);opacity:.55}
+.sn{display:flex;gap:4px;align-items:center;margin-left:auto;font-size:10px;white-space:nowrap}
+.sn span{padding:1px 7px;border:1px solid #cfcfcf;border-radius:2px;color:#9a9a9a}
+.sn span.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.lead{font-size:15px;font-weight:700;line-height:1.5;margin:9px 0 6px;flex:none}
+.lead em{font-style:normal;color:var(--accent)}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.body.sp{justify-content:space-between}
+
+/* common */
+.row{display:grid;gap:10px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:9px 12px;font-size:13px;line-height:1.6}
+.card h3{margin:0 0 5px;font-size:14.5px}
+.card.hl{border-color:var(--accent);background:var(--accent-soft)}
+.card.nv{border-color:#C7D0EE;background:#F5F7FD}
+.card.gr{background:#f6f6f6}
+.card .n{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:.8em;margin-right:5px;font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+.acc{color:var(--accent)}
+.nvy{color:var(--navy)}
+ul{margin:2px 0 0;padding-left:1.15em}
+li{margin:1px 0}
+code{background:#f1f1f1;padding:0 4px;border-radius:2px;font-size:.92em;font-family:Menlo,Consolas,monospace}
+.quote{border-left:3px solid var(--accent);padding:8px 14px;color:#444;font-size:13.5px;line-height:1.6;background:#fafafa;flex:none}
+.quote b{color:var(--accent)}
+.pill{display:inline-block;padding:0 7px;border-radius:2px;font-size:.85em;border:1px solid var(--line);color:var(--muted);margin-right:3px;white-space:nowrap}
+.pill.a{color:var(--accent);border-color:var(--accent)}
+.pill.n{color:var(--navy);border-color:var(--navy)}
+.note{font-size:10.5px;color:#8a8a8a;line-height:1.45;flex:none}
+.note b{color:#666}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;background:#fff;border:1px solid #d6d6d6}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border:1px solid #e0e0e0}
+th{background:var(--accent);color:#fff;font-weight:700;border-color:#e8664a}
+td.k{font-weight:700;background:#f6f6f6;white-space:nowrap}
+.strike{color:#999;text-decoration:line-through}
+.subh{font-size:14px;font-weight:700;color:var(--accent);border-left:3px solid var(--accent);padding-left:8px;margin:0;flex:none}
+.subh.n{color:var(--navy);border-color:var(--navy)}
+
+/* flow boxes */
+.fl{display:flex;align-items:stretch;flex:none}
+.fl .fb{flex:1;border:1.3px solid;border-radius:5px;padding:5px 6px;font-size:12px;text-align:center;font-weight:700;line-height:1.35;background:#fff;border-color:#b9b9b9;color:#333;display:flex;flex-direction:column;justify-content:center}
+.fl .fb small{display:block;font-weight:400;color:#666;font-size:10.5px;margin-top:1px}
+.fl .fb.a{background:var(--accent-soft);border-color:var(--accent);color:#C93A1C}
+.fl .fb.n{background:var(--navy-soft);border-color:var(--navy);color:var(--navy)}
+.fl .fb.g{background:var(--green-soft);border-color:var(--green);color:#14532D}
+.fl .fb.s{background:var(--amber-soft);border-color:var(--amber);color:#8A5A00}
+.fl .fb.d{border-style:dashed;background:#fafafa;color:#555}
+.fl i{align-self:center;padding:0 4px;color:#888;font-style:normal;font-size:13px}
+
+/* svg diagrams */
+.dg{display:block;width:100%;height:100%}
+.dg text{fill:var(--ink);font-size:13px;text-anchor:middle;font-family:inherit}
+.dg .s{font-size:11px;fill:var(--muted)}
+.dg .b{font-weight:700}
+.dg .l{text-anchor:start}
+.dg.big text{font-size:14px}
+.dg.big .s{font-size:12px}
+.dg .bx{fill:#fff;stroke:#b9b9b9;stroke-width:1.3}
+.dg .bx.a{fill:var(--accent-soft);stroke:var(--accent)}
+.dg .bx.n{fill:var(--navy-soft);stroke:var(--navy)}
+.dg .bx.g{fill:var(--green-soft);stroke:var(--green)}
+.dg .bx.s{fill:var(--amber-soft);stroke:var(--amber)}
+.dg .bx.z{fill:none;stroke:#9a9a9a;stroke-dasharray:6 5}
+.dg .ln{stroke:#777;stroke-width:1.5;fill:none}
+.dg .ln.r{stroke:var(--accent)}
+.dg .ln.d{stroke-dasharray:6 5}
+.dg .ln.n{stroke:var(--navy)}
+
+/* footer & nav */
+.ft{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:9.5px;color:#9a9a9a}
+.pg{position:absolute;right:14px;bottom:12px;font-size:9.5px;color:#9a9a9a}
+.stage.on-cover .ft,.stage.on-cover .pg{display:none}
+.bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:6;transition:width .2s}
+.nav{position:fixed;left:0;right:0;bottom:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:12px;color:#777;z-index:5;opacity:0;transition:opacity .2s}
+.nav:hover{opacity:1}
+.nav button{background:#fff;color:#222;border:1px solid #bbb;border-radius:4px;padding:3px 10px;cursor:pointer;font-size:12px}
+.nav button:hover{border-color:var(--accent)}
+.notes{position:fixed;left:0;right:0;bottom:34px;max-height:36vh;overflow:auto;background:#fff;border-top:2px solid var(--accent);padding:12px 6vw;font-size:15px;line-height:1.65;display:none;z-index:7}
+.notes.show{display:block}
+
+/* cover */
+.cover{padding:0;align-items:center;background:#fff}
+.slide.cover.active{display:flex;flex-direction:column;align-items:center}
+.cover h1{margin:138px 0 0;font-size:38px;line-height:1.38;font-weight:700;color:var(--accent);text-align:center;letter-spacing:.02em}
+.cover .cv-sub{margin:40px 0 0;font-size:19px;color:#111}
+.cover .cv-date{margin:12px 0 0;font-size:13px;color:#666}
+.cover .cv-bar{position:absolute;left:0;right:0;bottom:0;height:50px;background:var(--accent)}
+.cover .cv-bar i{position:absolute;top:0;right:0;bottom:0;width:17.6%;background:#0046EC}
+
+/* s2 main line */
+.mainline{font-size:18.5px;line-height:1.75;font-weight:700;color:#1c1c1c;border:1px solid var(--line);border-left:5px solid var(--accent);background:#fff;padding:10px 16px;flex:none}
+.mainline span{color:var(--accent)}
+.layers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;flex:none}
+.ly{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:3px;padding:8px 12px;background:#fff}
+.ly b{font-size:17px;color:var(--c)}
+.ly em{font-style:normal;font-size:12px;color:#888;margin-left:6px}
+.ly{padding:10px 14px}
+.ly p{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#333}
+.ly .ex2{border-top:1px dashed #e3e3e3;padding-top:6px;margin-top:8px;color:#666}
+.ly .ex2 b{color:var(--c)}
+.toc{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;flex:none;height:112px}
+.toc div{border:1px solid var(--line);border-radius:3px;padding:9px 9px;background:#fafafa;font-size:12.5px;line-height:1.45;color:#444;display:flex;flex-direction:column;gap:3px}
+.toc div b{font-size:14.5px;color:#222}
+.toc div i{font-style:normal;font-size:10px;color:#999;margin-top:auto}
+.toc div.on{background:var(--accent-soft);border-color:#f3b4a6}
+
+/* s3 lanes */
+.ask{flex:none;display:flex;align-items:center;gap:10px;border:1px dashed #b9b9b9;background:#fafafa;border-radius:3px;padding:6px 12px;font-size:13px}
+.ask b{color:var(--accent)}
+.lanes{display:flex;flex-direction:column;gap:7px;flex:1;min-height:0}
+.lane{flex:1;display:grid;grid-template-columns:92px 1fr 214px;gap:10px;align-items:center;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:3px;background:#fff;padding:5px 10px}
+.lane .nm b{display:block;font-size:16px;color:var(--c)}
+.lane .nm small{font-size:10.5px;color:#888}
+.lane .rs{font-size:12.5px;line-height:1.45;color:#444;border-left:1px dashed #ddd;padding-left:10px}
+.lane .rs b{color:#222}
+.lane .fl .fb{font-size:11.5px;padding:4px 5px}
+
+/* s4 metrics */
+.mt{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;flex:none}
+.mt div{border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:3px;padding:10px 11px;font-size:12.5px;line-height:1.45;color:#555;background:#fff}
+.mt div b{display:block;font-size:15px;color:#222;margin-bottom:2px}
+
+/* s5 stages */
+.stg{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:stretch;flex:1;min-height:0}
+.stg>i{align-self:center;text-align:center;color:#999;font-style:normal;font-size:18px}
+.sc{border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+.sc .sh{background:var(--c);color:#fff;padding:7px 11px;font-weight:700;font-size:15px}
+.sc .sh small{display:block;font-weight:400;font-size:11px;opacity:.92}
+.sc .an{background:#fafafa;border-bottom:1px solid #eee;padding:7px 12px;font-size:12.5px;color:#555}
+.sc .an b{color:#222}
+.sc ul{padding:10px 12px 4px 28px;margin:0;font-size:13.5px;line-height:1.6;flex:1}
+.sc li{margin-bottom:6px}
+.sc .out{margin:0 10px 10px;border:1px dashed var(--c);border-radius:3px;padding:6px 9px;font-size:12.5px;background:#fff}
+.sc .out b{color:var(--c)}
+.cmp{display:grid;grid-template-columns:150px 1fr 1fr;gap:0;flex:none;border:1px solid var(--line);border-radius:3px;font-size:13px;background:#fff}
+.cmp div{padding:9px 11px;border-right:1px solid #eee}
+.cmp div:last-child{border-right:none}
+.cmp code{font-size:12px}
+
+/* s6 chain */
+.chain{display:flex;align-items:stretch;flex:1;min-height:0}
+.chain>i{align-self:center;padding:0 3px;color:#888;font-style:normal;font-size:16px}
+.cc{flex:1;border:1.3px solid var(--c);border-radius:5px;background:#fff;display:flex;flex-direction:column;min-width:0}
+.cc .ch{background:var(--c);color:#fff;padding:8px 11px;font-weight:700;font-size:15.5px;line-height:1.25}
+.cc .ch small{display:block;font-weight:400;font-size:11px;opacity:.92;margin-top:1px}
+.cc .cb{padding:10px 11px;font-size:13px;line-height:1.6;display:flex;flex-direction:column;gap:9px;flex:1}
+.cc .ex{background:#f6f6f6;border-radius:3px;padding:7px 9px;font-size:12.5px;line-height:1.6}
+.cc .ex code{background:#fff}
+.cc .tk2{margin-top:auto;border-top:1px dashed var(--c);padding-top:7px;font-size:12.5px;color:#333}
+.cc .tk2 b{color:var(--c)}
+.vs{display:flex;flex-direction:column;gap:5px}
+.vs span{display:flex;align-items:center;gap:6px;font-size:13px}
+.vs span i{display:inline-block;height:12px;background:var(--accent);border-radius:1px;font-style:normal}
+.vs span.o i{background:#c9c9c9}
+
+/* s7 sft */
+.sft{display:grid;grid-template-columns:1.05fr 1fr;gap:12px;flex:1;min-height:0}
+.box{border:1px solid var(--line);border-radius:4px;background:#fff;padding:11px 13px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.dlg{display:grid;grid-template-columns:68px 1fr;gap:8px 10px;font-size:14px;align-items:center}
+.dlg .who{font-size:12px;color:#fff;background:#999;border-radius:2px;text-align:center;padding:2px 0}
+.dlg .who.ai{background:var(--navy)}
+.dlg .bad{color:#999}
+.tag{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:2px;color:#fff;background:var(--c,#999);margin-left:6px;vertical-align:1px}
+
+/* s8 pitfalls */
+.pf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-height:0}
+.pf .card{display:flex;flex-direction:column;gap:10px;padding:13px 15px}
+.pf .qq{font-size:20px;font-weight:700;color:#1c1c1c;line-height:1.35}
+.pf .tk{font-family:Menlo,Consolas,monospace;font-size:15px}
+.pf .tk span{display:inline-block;border:1.3px solid var(--navy);background:var(--navy-soft);color:var(--navy);padding:1px 6px;margin-right:3px;border-radius:2px}
+.pf .why{font-size:13.5px;line-height:1.7;color:#444}
+.pf .lb{font-size:11.5px;color:#999;font-weight:700;letter-spacing:.05em}
+.pf .fix{margin-top:auto;border-top:1px dashed #ddd;padding-top:8px;font-size:13.5px;color:#333}
+.pf .fix b{color:var(--accent)}
+
+/* s9 temperature */
+.tp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-height:0}
+.tc{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:3px;padding:10px 14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.tc h4{margin:0;font-size:15.5px;color:var(--c)}
+.tc h4 small{font-weight:400;color:#888;font-size:11px;margin-left:6px}
+.bars{display:flex;flex-direction:column;gap:11px;margin-top:6px}
+.br{display:grid;grid-template-columns:38px 1fr 62px;align-items:center;gap:8px;font-size:14px}
+.br .tr{height:20px;background:#f1f1f1;border-radius:2px;position:relative}
+.br .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--c);border-radius:2px}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;color:#444}
+.br.off{opacity:.35}
+.tc p{margin:auto 0 0;font-size:13px;line-height:1.5;color:#444;border-top:1px dashed #e3e3e3;padding-top:5px}
+
+/* s10 top-k/p */
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+.kp .tc{gap:6px}
+.stp{font-size:13px;line-height:1.5;color:#444}
+.stp b{color:#222}
+
+/* s11 rag */
+.rag{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;flex:1;min-height:0}
+.rag td,.rag th{padding:9px 10px}
+
+/* s12 agent parts */
+.ag{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;flex:1;min-height:0}
+.ag td,.ag th{padding:10px 11px}
+.formula{flex:none;text-align:center;font-size:14.5px;font-weight:700;border:1px solid #f3b4a6;background:var(--accent-soft);border-radius:3px;padding:6px 10px;color:#333}
+.formula span{color:var(--accent)}
+
+/* s14 rl */
+.rl{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+.pn{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:3px;background:#fff;display:flex;flex-direction:column;min-height:0}
+.pn .ph{padding:8px 13px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:8px}
+.pn .ph b{font-size:16px;color:var(--c)}
+.pn .ph em{font-style:normal;font-size:11px;color:#888}
+.pn .pb{padding:11px 13px;display:flex;flex-direction:column;gap:11px;font-size:13.5px;line-height:1.55;flex:1;min-height:0}
+.sol{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sol div{border:1px solid #ddd;border-radius:3px;padding:8px 6px;font-size:12.5px;line-height:1.4;text-align:center;background:#fafafa}
+.sol div b{display:block;font-size:13.5px;margin-top:2px}
+.sol div.ok b{color:var(--green)}
+.sol div.no b{color:var(--accent)}
+.jk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.jk div{border:1px solid #ddd;border-radius:3px;padding:7px 6px;text-align:center;font-size:12.5px;background:#fafafa}
+.jk div b{display:block;font-size:18px;color:var(--navy)}
+.jk div.top{border-color:var(--navy);background:var(--navy-soft)}
+
+/* s15 alphago & s16 maze */
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;flex:1;min-height:0}
+.dgbox{border:1px solid var(--line);border-radius:4px;background:#fff;padding:6px;min-height:0;display:flex;flex-direction:column}
+.side{display:flex;flex-direction:column;gap:8px;min-height:0}
+
+/* s18 */
+.cor td,.cor th{padding:10px 12px;font-size:13.5px}
+.sum td{font-size:13.5px;padding:9px 10px}
+.sum th{padding:8px 10px}
+.sum td:first-child{font-weight:700;white-space:nowrap}
+.end{flex:none;text-align:center;font-size:18px;font-weight:700;color:var(--accent);padding-top:2px}
+
+/* RAG deep-dive */
+.dg.pipe text{font-size:13.5px}
+.dg.pipe .s{font-size:11.5px}
+.dg .b2{font-weight:700;font-size:12px}
+.funnel{display:flex;align-items:stretch;flex:none}
+.funnel>i{align-self:center;padding:0 6px;color:#999;font-style:normal}
+.funnel div{flex:1;text-align:center;border-radius:3px;padding:6px 8px;font-size:12px;color:#fff;background:var(--c);line-height:1.35}
+.funnel div b{display:block;font-size:19px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+.formula2{font-family:"Times New Roman",Georgia,serif;font-size:14.5px;white-space:nowrap;text-align:center;background:#fafafa;border:1px solid #e3e3e3;border-radius:3px;padding:8px 6px;flex:none;display:flex;align-items:center;justify-content:center;gap:4px}
+.formula2 b{font-weight:700}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 3px}
+.frac>span:first-child{border-bottom:1.3px solid #333;padding:0 4px 2px}
+.frac>span:last-child{padding:2px 4px 0}
+.fc1{color:#C93A1C}.fc2{color:#1D3FA8}.fc3{color:#3D9970}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;font-size:13px;line-height:1.55}
+.kv i{font-style:normal;font-weight:700;font-size:12.5px;color:#fff;border-radius:3px;padding:5px 6px;text-align:center}
+.kv .c1b{background:#C93A1C}.kv .c2b{background:#1D3FA8}.kv .c3b{background:#3D9970}
+.tb2 td,.tb2 th{padding:6px 10px}
+.tb2 td{white-space:nowrap}
+.ib{display:inline-block;height:11px;background:var(--accent);border-radius:1px;vertical-align:-1px;margin-right:6px}
+.sat{display:flex;gap:5px;align-items:center;font-size:11.5px;flex-wrap:wrap}
+.sat b{color:#1D3FA8;margin-right:2px}
+.sat span{border:1px solid #d6dcf0;background:#F5F7FD;border-radius:3px;padding:2px 7px;color:#555}
+.sat span em{font-style:normal;font-weight:700;color:#1D3FA8}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
+.pc div{border:1px solid var(--line);border-radius:3px;padding:7px 12px;font-size:13px;line-height:1.55;background:#fff}
+.pc div>b:first-child{margin-right:8px}
+.pc .y{border-left:4px solid var(--green)}.pc .y>b:first-child{color:var(--green)}
+.pc .x{border-left:4px solid var(--accent)}.pc .x>b:first-child{color:var(--accent)}
+.tb3 td,.tb3 th{padding:7px 9px;font-size:12.5px}
+.tb3 th{white-space:nowrap}
+.tb3 td.c,.tb3 th.c{text-align:center}
+.tb3 tr.top td{background:#F4FBF7}
+.rr{gap:10px;--c:var(--accent)}
+
+.kv .fc1b{background:#C93A1C}.kv .fc2b{background:#26357F}
+.wh .pb{justify-content:space-evenly}
+.eg{border-top:1px dashed #ddd;padding-top:8px;font-size:12.5px;color:#666}
+.apps{display:flex;gap:8px;align-items:center;flex:none;font-size:13px}
+.apps b{color:#222}
+.apps span{border:1px solid #f3b4a6;background:var(--accent-soft);color:#C93A1C;border-radius:3px;padding:3px 10px;font-weight:700}
+.apps em{font-style:normal;margin-left:auto;color:#666;font-size:12.5px}
+.dg .ck rect{fill:#fff;stroke:#555;stroke-width:1.3}
+.dg .vt rect{fill:#fff;stroke:#d6d6d6}
+.tb2 tr.hit td{background:#F4FBF7}
+.t4 td,.t4 th{padding:4px 10px}
+.prompt{font-family:Menlo,Consolas,monospace;font-size:12px;line-height:1.7;background:#f6f6f6;border:1px solid #e3e3e3;border-radius:3px;padding:8px 10px;color:#333;flex:1}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" style="width: 4%;"></div>
+<div class="stage on-cover" id="stage" style="--k: 2.3851851851851853;"><div class="deck" id="deck">
+
+<!-- 1 cover -->
+<section class="slide cover active" data-notes="开场：今天讲三个经常一起出现的词：LLM、RAG 和 Agent。它们不是三个互相替代的东西，而是一层套一层：LLM 负责根据上下文生成；RAG 让它在生成前先查资料；Agent 让它能调用工具、看结果、继续做，直到把一件事办完。我们会用同一个例子贯穿全程，最后再讲一点强化学习和奖励设计，解释模型为什么会越训越强，又为什么会钻空子。">
+  <h1>LLM、RAG 与 Agent 原理入门</h1>
+  <div class="cv-sub">从“生成回答”到“完成目标”</div>
+  <div class="cv-date">2026 年 12 月 · wei.zhong</div>
+  <div class="cv-bar"><i></i></div>
+</section>
+
+<!-- 2 main line -->
+<section class="slide" data-notes="这一页只记一句话：LLM 根据上下文预测下一个 token；RAG 为它补充可检索的外部知识；Agent 再调用工具、观察结果、继续行动，直到完成目标。三者分别对应三件事：模型训练与生成、知识增强、任务执行。下面这一排是今天的六个部分：先用一个统一的例子把四种做法摆在一起；再讲 LLM，包括预训练、SFT、强化学习三个训练阶段和生成时的采样；然后讲 RAG 的检索、召回、融合、重排；最后讲 Agent。">
+<header class="hd"><span class="sec">总览</span><span class="sep"></span><span class="ttl">一句话主线</span><span class="sn"><span class="on">引子</span><span>训练</span><span>生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">三个概念不是替代关系，而是<em>一层叠一层</em></p>
+<div class="body sp">
+  <div class="mainline">LLM 根据上下文<span>预测下一个 token</span>；RAG 为它<span>补充可检索的外部知识</span>；Agent 再<span>调用工具、观察结果、继续行动</span>，直到完成目标。</div>
+  <div class="layers">
+    <div class="ly" style="--c:var(--accent)"><b>LLM</b><em>模型训练与生成</em><p>从海量文本里学会“下一个 token 是什么”，再经过 SFT 与强化学习学会按指令、按偏好回答。<br><span class="muted">能说，但只知道训练时见过的东西。</span></p><p class="ex2">在例子里：<b>写会议摘要</b></p></div>
+    <div class="ly" style="--c:var(--blue)"><b>RAG</b><em>知识增强</em><p>回答前先去资料库检索，把相关资料和问题一起交给 LLM。<br><span class="muted">有据可查，适合公司知识、近期信息。</span></p><p class="ex2">在例子里：<b>找到上次会议的记录</b></p></div>
+    <div class="ly" style="--c:var(--navy)"><b>Agent</b><em>任务执行</em><p>围绕目标决定下一步，调用工具、观察结果、检查后继续。<br><span class="muted">能办事，也要守规矩、能验证。</span></p><p class="ex2">在例子里：<b>连日历、发邮件，不明时问人</b></p></div>
+  </div>
+  <div class="toc">
+    <div class="on"><b>1 引子</b>同一个任务，四种做法<i>p3–4</i></div>
+    <div><b>2 训练</b>预训练 → SFT → 强化学习<i>p5–11</i></div>
+    <div><b>3 生成</b>模型怎样选下一个 token<i>p12–13</i></div>
+    <div><b>4 RAG</b>数据准备、用户提问、混合检索<i>p14–21</i></div>
+    <div><b>5 Agent</b>围绕目标循环行动<i>p22–23</i></div>
+    <div><b>6 总结</b>说法修正与回顾<i>p24–25</i></div>
+  </div>
+</div>
+</section>
+
+<!-- 3 four ways -->
+<section class="slide" data-notes="用同一个任务把四种做法摆在一起：帮我总结上次会议，并把摘要发给参会人。只用 LLM：它不知道你上次开了什么会，最多给你一个会议纪要模板，或者编一段。RAG：先去会议记录里检索，把记录交给 LLM 总结，摘要有了依据，但它不会发邮件。Workflow：人提前把步骤写死：取记录、总结、接邮箱、发邮件，流程稳定时很好用，但遇到没写到的情况就卡住。Agent：自己决定下一步：先查上次会议时间，连日历；日历里没有就试试腾讯会议；拿到记录调用大模型总结；不知道发给谁，就停下来问人。区别在于：步骤是谁决定的。">
+<header class="hd"><span class="sec">引子</span><span class="sep"></span><span class="ttl">同一个任务，四种做法</span><span class="sn"><span class="on">引子</span><span>训练</span><span>生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<div class="ask" style="margin-top:10px">任务 · <b>“帮我总结上次会议，并把摘要发给参会人。”</b><span class="muted small" style="margin-left:auto">区别在于：步骤由谁决定、能用到哪些信息和工具</span></div>
+<div class="body" style="margin-top:8px">
+  <div class="lanes">
+    <div class="lane" style="--c:#8c8c8c"><div class="nm"><b>LLM</b><small>只会生成</small></div>
+      <div class="fl"><div class="fb d">输入<small>用户的一句话</small></div><i>→</i><div class="fb">LLM<small>凭训练中学到的知识</small></div><i>→</i><div class="fb d">输出<small>一段文字</small></div></div>
+      <div class="rs">不知道你上次开了什么会：最多给一份<b>会议纪要模板</b>，或者编一段</div></div>
+    <div class="lane" style="--c:var(--blue)"><div class="nm"><b>RAG</b><small>先检索再生成</small></div>
+      <div class="fl"><div class="fb d">提问</div><i>→</i><div class="fb n">检索会议记录</div><i>→</i><div class="fb">记录 + 问题 → LLM</div><i>→</i><div class="fb d">有依据的摘要</div></div>
+      <div class="rs">摘要<b>有依据</b>，但它只回答问题，<b>不会去发邮件</b></div></div>
+    <div class="lane" style="--c:var(--amber)"><div class="nm"><b>Workflow</b><small>人写好的步骤</small></div>
+      <div class="fl"><div class="fb s">获取会议记录</div><i>→</i><div class="fb s">调用 LLM 做摘要</div><i>→</i><div class="fb s">接入邮箱</div><i>→</i><div class="fb s">发邮件</div></div>
+      <div class="rs">流程固定时<b>稳定可预期</b>；遇到没写到的情况（找不到记录、收件人不明）就卡住</div></div>
+    <div class="lane" style="--c:var(--accent)"><div class="nm"><b>Agent</b><small>自己决定下一步</small></div>
+      <div class="fl"><div class="fb a">① 上次会议<br>是什么时候？</div><i>→</i><div class="fb a">② 连日历<small>没找到？</small></div><i>→</i><div class="fb a">③ 换腾讯会议<br>试试</div><i>→</i><div class="fb a">④ 调用大模型<br>总结</div><i>→</i><div class="fb a">⑤ 不知道邮箱<br>先问人</div></div>
+      <div class="rs">能<b>换路、求助、检查</b>后再发送；代价是行为更难预测，需要约束和验证</div></div>
+  </div>
+</div>
+</section>
+
+<!-- 4 workflow vs agent -->
+<section class="slide" data-notes="把 Workflow 和 Agent 单独拿出来对比。Workflow 的每一步由人预先写好，Agent 的下一步由模型根据当前结果决定。所以 Workflow 稳定、可预测，适合步骤明确、量大的流程；Agent 更灵活，适合步骤事先说不清、需要边做边看的任务。两者不是二选一，实际系统里经常是 Workflow 里嵌一个 Agent，或者 Agent 调用一段 Workflow。那怎么判断一个 Agent 好不好？核心标准就一句：它能不能围绕目标自主完成工作。再拆成五个可以衡量的指标：任务完成率、是否遵守约束、工具调用是否正确、失败后能否恢复、耗时和成本。注意“自主完成”要和可靠性一起讲：能完成目标，也要守规矩、能验证结果。">
+<header class="hd"><span class="sec">引子</span><span class="sep"></span><span class="ttl">Workflow 与 Agent：谁来决定下一步</span><span class="sn"><span class="on">引子</span><span>训练</span><span>生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">Workflow 的步骤<em>由人预先写好</em>；Agent 的步骤<em>由模型根据当前结果决定</em></p>
+<div class="body sp">
+  <table>
+    <thead><tr><th style="width:150px">维度</th><th>Workflow（工作流）</th><th>Agent（智能体）</th></tr></thead>
+    <tbody>
+      <tr><td class="k">谁决定步骤</td><td>人：预先设计好固定步骤和分支</td><td>模型：每一步看完结果再决定下一步</td></tr>
+      <tr><td class="k">遇到意外</td><td>只能走预设分支，没写到的情况就失败</td><td>可以换方法、补查信息、停下来问人</td></tr>
+      <tr><td class="k">可预测性</td><td>高：同样输入走同样路径</td><td>较低：路径会变，需要监控与评测</td></tr>
+      <tr><td class="k">适合的任务</td><td>步骤明确、重复量大，例如定时汇总、审批流</td><td>步骤事先说不清、需要探索，例如排查问题、调研分析</td></tr>
+      <tr><td class="k">实际系统</td><td colspan="2">两者常组合使用：Workflow 的某一步交给 Agent，或 Agent 调用一段固定的 Workflow</td></tr>
+    </tbody>
+  </table>
+  <p class="subh" style="margin-top:4px">核心标准：Agent 能否围绕目标<span class="acc">自主完成</span>工作</p>
+  <div class="mt">
+    <div><b>任务完成率</b>目标最终有没有达成，而不是“看起来做了很多步”</div>
+    <div><b>是否遵守约束</b>权限、规则、边界有没有被越过</div>
+    <div><b>工具调用正确</b>选对工具、参数正确、读懂返回结果</div>
+    <div><b>失败后能恢复</b>出错时会不会换路、重试或求助</div>
+    <div><b>耗时与成本</b>步数、时间、token 花费是否可接受</div>
+  </div>
+  <div class="quote">“自主完成”要和可靠性一起讲：<b>能完成目标，也要遵守约束，并能验证结果。</b></div>
+</div>
+</section>
+
+<!-- 5 training overview -->
+<section class="slide" data-notes="LLM 是怎么训练出来的？可以类比学一本数学书。第一阶段预训练，相当于读课本里的基础知识：从海量文本里学习预测下一个 token，掌握语言模式和知识关联，产出的叫 Base model。它的训练目标是续写，所以问它 1+1=，它可能接着写 2+2=4、3+3=6。这不等于它只能续写，但通常不擅长按指令回答。第二阶段 SFT 监督微调，相当于看例题讲解：用“用户提问—高质量回答”的对话样例训练，学会像助手一样回答。第三阶段偏好优化与强化学习，相当于做课后练习：只给题目和答案，不给过程，让模型自己尝试，按结果给奖励。第三阶段紧接着在第 8 到 10 页展开。">
+<header class="hd"><span class="sec">训练</span><span class="sep"></span><span class="ttl">LLM 是怎样训练出来的：三个阶段</span><span class="sn"><span>引子</span><span class="on">训练</span><span>生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">像学一本数学书：<em>先读课本，再看例题，最后做练习</em></p>
+<div class="body">
+  <div class="stg">
+    <div class="sc" style="--c:var(--accent)"><div class="sh">① 预训练<small>Pre-training</small></div>
+      <div class="an">📖 类比：<b>课本里的基础知识</b></div>
+      <ul><li>数据：海量网页、书籍、代码</li><li>目标：<b>预测下一个 token</b></li><li>学到语言模式与知识关联</li><li>数据量最大、算力花费最多的阶段</li></ul>
+      <div class="out">产物：<b>Base model</b><br><span class="muted">擅长续写，不一定擅长按指令回答</span></div></div>
+    <i>→</i>
+    <div class="sc" style="--c:var(--blue)"><div class="sh">② 监督微调 SFT<small>Supervised Fine-Tuning</small></div>
+      <div class="an">✏️ 类比：<b>例题讲解</b>（有题目也有标准解答）</div>
+      <ul><li>数据：“用户提问—高质量回答”的对话样例，多由人工标注</li><li>目标：仍是预测下一个 token，但学的是<b>助手的回答方式</b></li><li>数据量远小于预训练，但对质量要求高</li></ul>
+      <div class="out">产物：<b>会遵循指令的助手模型</b></div></div>
+    <i>→</i>
+    <div class="sc" style="--c:var(--navy)"><div class="sh">③ 偏好优化与强化学习<small>Preference Optimization / RL</small></div>
+      <div class="an">📝 类比：<b>课后练习</b>（只给题目和答案，不给过程）</div>
+      <ul><li>模型自己尝试多种解法</li><li>可判定任务：按答案对错、测试结果给奖励</li><li>难判定任务：用人的偏好排序训练奖励模型</li></ul>
+      <div class="out">产物：<b>更符合偏好或任务目标</b><br><span class="muted">详见第 8–10 页</span></div></div>
+  </div>
+  <div class="cmp">
+    <div><b>同一个输入</b> <code>1+1=</code></div>
+    <div>预训练模型：<code>1+1=2  2+2=4  3+3=6 ……</code> <span class="muted small">（接着往下续写）</span></div>
+    <div>SFT 之后：<code>1+1=2</code> <span class="muted small">（像助手一样只回答问题）</span></div>
+  </div>
+</div>
+</section>
+
+<!-- 6 pretraining -->
+<section class="slide" data-notes="展开预训练，分四步。第一步数据：从 Common Crawl 这类公开网页抓取数据，量大、杂、脏，要清洗：过滤掉垃圾和不良网站的 URL，从 HTML 里提取正文，去重，去掉个人隐私信息，整理成 FineWeb 这类高质量数据集。第二步 token 化：文字先转成 UTF-8 字节，每个字节是 0 到 255 的一个数字，比如 Hello 就是 72、101、108、108、111；再用 BPE 把经常一起出现的组合合并成新 token，比如 l、o、w 合并成 lo，再合并成 low，最后得到一个几万到十几万规模的词表。第三步训练：给模型“猫在”，它输出下一个 token 的概率，比如“吃”50%、“睡”30%，和真实答案比较后调整参数，反复几万亿次，得到 Base model。第四步使用：推理时每次只生成一个 token，再把它拼回输入，接着预测下一个。手写稿里有“44TB”这个数字，来源和口径还没确认，先不放。">
+<header class="hd"><span class="sec">训练</span><span class="sep"></span><span class="ttl">① 预训练：从网页文本到 Base model</span><span class="sn"><span>引子</span><span class="on">训练</span><span>生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">四步：<em>准备数据 → 切成 token → 学习预测下一个 token → 逐个 token 生成</em></p>
+<div class="body">
+  <div class="chain">
+    <div class="cc" style="--c:var(--accent)"><div class="ch">① 数据<small>又大又杂又脏，先清洗</small></div><div class="cb">
+      <div>来源：Common Crawl 等公开网页抓取</div>
+      <div class="ex">过滤 URL<br>↓ 从 HTML 提取正文<br>↓ 去重<br>↓ 去除个人隐私信息</div>
+      <div>得到 FineWeb 这类<b>高质量文本数据集</b></div>
+      <div class="tk2"><b>要点</b>：数据质量决定模型上限，垃圾进、垃圾出</div></div></div>
+    <i>→</i>
+    <div class="cc" style="--c:var(--blue)"><div class="ch">② Token 化<small>把文字变成数字</small></div><div class="cb">
+      <div>文字 → UTF-8 → 字节，1 字节 = 1 个 0～255 的数</div>
+      <div class="ex"><code>Hello</code> → <code>72 101 108 108 111</code></div>
+      <div><b>BPE</b>：把常一起出现的组合合并成新 token</div>
+      <div class="ex"><code>l o w</code> → <code>lo w</code> → <code>low</code></div>
+      <div class="muted small">词表常见规模：几万到十几万</div>
+      <div class="tk2"><b>要点</b>：token ≠ 字，一个词可能被切成几块，这正是“数字母”会出错的原因</div></div></div>
+    <i>→</i>
+    <div class="cc" style="--c:var(--navy)"><div class="ch">③ 训练<small>学会“下一个 token 是什么”</small></div><div class="cb">
+      <div>输入「猫在」→ 神经网络（数十亿参数）→</div>
+      <div class="vs"><span>吃 <i style="width:60px"></i> 50%</span><span>睡 <i style="width:36px"></i> 30%</span><span class="o">跑 <i style="width:14px"></i> …</span></div>
+      <div>和真实的下一个 token 比较，调整参数，重复海量次</div>
+      <div>产物：<b>Base model</b></div>
+      <div class="tk2"><b>要点</b>：训练的本质，就是让“预测下一个 token”越来越准</div></div></div>
+    <i>→</i>
+    <div class="cc" style="--c:var(--green)"><div class="ch">④ 使用（推理）<small>一次只生成一个 token</small></div><div class="cb">
+      <div class="ex">「我喜欢」→ <b>学</b><br>「我喜欢学」→ <b>英语</b> / 数学 …</div>
+      <div>生成的 token 拼回输入，再预测下一个，循环往复</div>
+      <div class="muted small">每一步怎么从概率里“选”一个，见第 12–13 页</div>
+      <div class="tk2"><b>要点</b>：逐个生成，所以回答越长，越慢、越贵</div></div></div>
+  </div>
+</div>
+</section>
+
+<!-- 7 SFT -->
+<section class="slide" data-notes="SFT 监督微调。底层目标没变，还是预测下一个 token，变的是数据：从网页文本换成了对话。左边是效果对比：同样输入 1+1=，预训练模型会续写出一串类似的题，SFT 之后只回答 1+1=2。右边是数据怎么来：主要由人工标注员写“问题—回答”的对话样例。其中有一类很重要：模型不知道答案时怎么办？标注数据会教它说“我不知道”，或者去调用搜索。所以更准确的说法是：预训练以预测下一个 token 为目标，因此学会了续写；指令跟随能力通常还要经过后续训练。">
+<header class="hd"><span class="sec">训练</span><span class="sep"></span><span class="ttl">② 监督微调 SFT：用对话样例教会“按指令回答”</span><span class="sn"><span>引子</span><span class="on">训练</span><span>生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">底层目标没变，仍是<em>预测下一个 token</em>；变的是训练数据：从网页文本换成<em>对话样例</em></p>
+<div class="body">
+  <div class="sft">
+    <div class="box">
+      <p class="subh">同一个输入，两种模型</p>
+      <div class="dlg">
+        <span class="who">用户</span><code>1+1=</code>
+        <span class="who ai">预训练</span><span><code class="bad">1+1=2 2+2=4 3+3=6 ……</code> <span class="tag" style="--c:#999">续写</span></span>
+        <span class="who ai">SFT 后</span><span><code>1+1=2</code> <span class="tag" style="--c:var(--green)">按指令回答</span></span>
+      </div>
+      <div style="flex:1;min-height:150px">
+        <svg class="dg" viewBox="0 0 430 175">
+          <defs><marker id="a7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#777"></path></marker></defs>
+          <text x="38" y="83" class="b">输入</text><text x="38" y="101" class="s">1+1=</text>
+          <line x1="64" y1="88" x2="128" y2="88" class="ln" marker-end="url(#a7)"></line>
+          <rect x="132" y="22" width="128" height="132" rx="5" class="bx n"></rect>
+          <text x="196" y="42" class="b" style="fill:#26357F">神经网络</text>
+          <text x="196" y="58" class="s">十亿级参数</text>
+          <g fill="#9aa3b5"><circle cx="160" cy="82" r="6"></circle><circle cx="182" cy="82" r="6"></circle><circle cx="204" cy="82" r="6"></circle><circle cx="226" cy="82" r="6"></circle><circle cx="160" cy="106" r="6"></circle><circle cx="182" cy="106" r="6"></circle><circle cx="204" cy="106" r="6"></circle><circle cx="226" cy="106" r="6"></circle></g>
+          <text x="196" y="140" class="s">在对话数据上“微调”参数</text>
+          <line x1="264" y1="70" x2="296" y2="56" class="ln" marker-end="url(#a7)"></line>
+          <line x1="264" y1="108" x2="296" y2="122" class="ln r" marker-end="url(#a7)"></line>
+          <text x="300" y="60" class="l s">1+1=2 2+2=4 … ✗</text>
+          <rect x="298" y="106" width="118" height="30" rx="4" class="bx a"></rect>
+          <text x="357" y="126" class="b" style="fill:#C93A1C">1+1=2 ✓</text>
+        </svg>
+      </div>
+    </div>
+    <div class="box">
+      <p class="subh n">数据从哪里来：人工标注的“对话”</p>
+      <div class="card nv"><b>问题 → 回答</b><br><span class="muted">“如何用 Python 读文件？” → 步骤清楚、格式规范的解答</span></div>
+      <div class="card nv"><b>问题 → 不知道怎么办？</b><br>教模型两种做法：<br>① 坦白说<b>“我不知道”</b><br>② 去<b>搜索</b>或调用工具再回答 <span class="muted small">（这正是 RAG / Agent 的入口）</span></div>
+      <div class="quote" style="margin-top:auto">更准确的说法：预训练以预测下一个 token 为目标，<b>因此学会续写</b>；<b>指令跟随能力通常还要经过后续训练</b>。</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 14 RL -->
+<section class="slide" data-notes="训练的第三阶段：强化学习，紧接在 SFT 之后。关键在于奖励信号从哪来，分两种。左边是可验证任务：比如“一个苹果加一个苹果等于几”，模型可以尝试很多种解法，有的走对了，有的半路算错；我们不规定过程，只看最终答案是不是 2，对了就给奖励。数学题对答案、代码跑测试、下棋看输赢，都属于这一类，奖励由规则或奖励函数给出。右边是难以自动验证的任务：比如写笑话、写诗，没有标准答案。做法是让模型生成几个，比如三个关于小狗的笑话，让人排序；再用大量排序数据训练一个奖励模型，相当于“人类喜好模拟器”，它给新的回答打分，比如 0.3、0.5、0.8，再用这个分数去优化模型。要点：强化学习可以提升模型在特定奖励目标上的表现，但效果取决于奖励是否准确表达了真正的目标。另外 RL 不是唯一的能力来源，预训练和 SFT 同样带来能力提升。">
+<header class="hd"><span class="sec">训练</span><span class="sep"></span><span class="ttl">③ 强化学习：奖励信号决定优化方向</span><span class="sn"><span>引子</span><span class="on">训练</span><span>生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">像做课后练习：<em>只给题目和答案，不给过程</em>，模型自己尝试，按结果拿奖励</p>
+<div class="body">
+  <div class="rl">
+    <div class="pn" style="--c:var(--green)"><div class="ph"><b>可验证任务</b><em>按规则 / 奖励函数自动打分</em></div><div class="pb">
+      <div>题目：<b>一个苹果 ＋ 一个苹果 ＝ ？</b>　标准答案：<b>2</b></div>
+      <div class="sol">
+        <div class="ok">解法 A<br><code>1+1=2</code><b>✓ 奖励</b></div>
+        <div class="ok">解法 B<br>一个苹果＋一个苹果<br>＝两个苹果<b>✓ 奖励</b></div>
+        <div class="no">解法 C<br>中途算错<br>得出 1.2<b>✗ 不奖励</b></div>
+      </div>
+      <div>不规定解题过程，<b>只检查最终结果</b>，模型会逐渐偏向能得到奖励的解法</div>
+      <div class="muted">适用：数学答案、代码测试是否通过、下棋输赢</div>
+      <div class="card gr" style="font-size:12.5px">注意：只看结果，过程错误但“蒙对”的答案也会拿到奖励，这是结果型奖励的局限</div>
+    </div></div>
+    <div class="pn" style="--c:var(--navy)"><div class="ph"><b>难以自动验证的任务</b><em>用人的偏好训练奖励模型</em></div><div class="pb">
+      <div>任务：<b>写 3 个关于小狗的笑话</b>（笑话、诗歌没有标准答案）</div>
+      <div class="fl" style="height:42px">
+        <div class="fb d">人对多个回答<br>排序</div><i>→</i><div class="fb n">训练奖励模型 RM<small>“人类喜好模拟器”</small></div><i>→</i><div class="fb">RM 给新回答打分<small>用分数优化模型</small></div>
+      </div>
+      <div class="jk"><div>笑话 1<b>0.3</b></div><div>笑话 2<b>0.5</b></div><div class="top">笑话 3<b>0.8</b></div></div>
+      <div>为什么不直接让人打分？人工<b>慢且贵</b>；奖励模型学会人的偏好后，可以对海量回答自动打分</div>
+      <div class="card gr" style="font-size:12.5px">注意：奖励模型只是对人类偏好的<b>近似</b>，本身也会出错，模型可能学会“讨好”它</div>
+    </div></div>
+  </div>
+  <div class="quote">强化学习可以<b>提升模型在特定奖励目标上的表现，但效果取决于奖励是否准确表达了真正的目标</b>。RL 不是唯一的能力来源，预训练和 SFT 同样带来能力提升。</div>
+</div>
+</section>
+
+<!-- 15 AlphaGo -->
+<section class="slide" data-notes="为什么还要做强化学习？AlphaGo 是个好例子，Andrej Karpathy 讲 LLM 训练时也用过。如果只做监督学习，也就是模仿人类棋谱，模型的水平会逼近被模仿的人类专家，然后趋于平缓。强化学习不再要求模仿，而是以输赢为奖励，自己对弈探索，就有可能越过人类水平。2016 年对李世石的第二局，AlphaGo 下出第 37 手，当时职业棋手都觉得看不懂，事后被认为是妙手。需要说准确：AlphaGo 先用人类棋谱做监督学习，再用自我对弈做强化学习，还结合了树搜索，不是单靠 RL。另外，围棋的输赢可以自动判定，奖励很干净；在奖励难以判定的领域，RL 未必能复现这种效果。">
+<header class="hd"><span class="sec">训练</span><span class="sep"></span><span class="ttl">③ 强化学习：AlphaGo 第 37 手，模仿有上限</span><span class="sn"><span>引子</span><span class="on">训练</span><span>生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">SFT 学的是<em>模仿</em>，上限接近被模仿者；RL 学的是<em>拿到奖励</em>，可能找到人类没想到的走法</p>
+<div class="body">
+  <div class="two">
+    <div class="dgbox">
+      <svg class="dg" viewBox="0 0 440 280">
+        <defs><marker id="a15" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"></path></marker></defs>
+        <line x1="50" y1="245" x2="425" y2="245" stroke="#555" stroke-width="1.5" marker-end="url(#a15)"></line>
+        <line x1="50" y1="245" x2="50" y2="18" stroke="#555" stroke-width="1.5" marker-end="url(#a15)"></line>
+        <text x="410" y="266" class="s">训练投入</text>
+        <text x="0" y="0" class="s" transform="translate(30,130) rotate(-90)">能力水平</text>
+        <line x1="50" y1="105" x2="420" y2="105" stroke="#9a9a9a" stroke-width="1.3" stroke-dasharray="6 5"></line>
+        <text x="56" y="98" class="s l">人类专家水平</text>
+        <path d="M52,240 C95,150 150,118 230,112 S360,110 410,110" stroke="#2F5BD0" stroke-width="2.6" fill="none"></path>
+        <path d="M52,240 C90,190 130,140 185,112 S300,55 410,34" stroke="#EE4D2D" stroke-width="2.6" fill="none"></path>
+        <text x="416" y="116" class="b l" style="fill:#2F5BD0">SFT</text>
+        <text x="380" y="30" class="b" style="fill:#EE4D2D">RL</text>
+        <text x="300" y="135" class="s" style="fill:#2F5BD0">模仿人类：逼近专家后趋平</text>
+        <text x="245" y="58" class="s" style="fill:#EE4D2D">以输赢为奖励：可能越过专家</text>
+        <circle cx="318" cy="58" r="0"></circle>
+      </svg>
+      <div class="note" style="text-align:center">示意图，非真实数据。参考 Andrej Karpathy 讲解 LLM 训练时的类比。</div>
+    </div>
+    <div class="side">
+      <div class="card hl"><h3>“第 37 手”</h3>2016 年 AlphaGo 对李世石第二局，第 37 手当时被职业棋手认为“看不懂”，事后被视为妙手：<b>人类棋谱里很少出现的走法</b>。</div>
+      <div class="card"><h3>说准确一点</h3>AlphaGo 先用<b>人类棋谱做监督学习</b>，再用<b>自我对弈做强化学习</b>，并结合树搜索，<span class="acc">不是单靠 RL</span>。</div>
+      <div class="card"><h3>为什么在围棋上有效</h3>输赢可以<b>自动、准确地判定</b>，奖励很干净。在奖励难以判定的领域，RL 未必能复现这种效果。</div>
+      <div class="quote" style="margin-top:auto">对 LLM 的启发：数学、代码这类<b>可验证</b>任务，正是 RL 最能发挥的地方。</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 16 reward hacking -->
+<section class="slide" data-notes="奖励设计不当，模型就会钻规则的空子。看迷宫：我们真正想要的，是它沿着通道从起点走到终点。如果奖励只检查“有没有到终点”，却不检查有没有遵守路线规则，那最省事的办法就是翻墙，直线过去。它完成了表面目标，却违背了原本想要的规则。这个现象叫奖励投机，或者说目标规格不完整，不宜叫“对抗样本”，那是另一个概念。放到 Agent 里同样存在：目标是“测试通过”，它可能去改测试；目标是“把邮件发出去”，它可能发给了错的人。改进方式是把合法路径、边界条件和实际目标一起纳入评估。这也呼应前面说的：Agent 的“自主完成”，必须和遵守约束、能验证一起讲。">
+<header class="hd"><span class="sec">训练</span><span class="sep"></span><span class="ttl">③ 强化学习：奖励设计不当会“钻规则空子”</span><span class="sn"><span>引子</span><span class="on">训练</span><span>生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">奖励只检查“<em>是否到达终点</em>”，没检查“<em>是否遵守路线</em>”：模型选择了翻墙</p>
+<div class="body">
+  <div class="two" style="grid-template-columns:0.95fr 1fr">
+    <div class="dgbox" style="align-items:center">
+      <svg class="dg" viewBox="0 0 300 290">
+        <defs><marker id="a16" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3D9970"></path></marker>
+        <marker id="a16r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#EE4D2D"></path></marker></defs>
+        <rect x="30" y="20" width="240" height="240" fill="#fafafa" stroke="#333" stroke-width="3"></rect>
+        <line x1="126" y1="20" x2="126" y2="212" stroke="#333" stroke-width="5"></line>
+        <line x1="222" y1="68" x2="222" y2="260" stroke="#333" stroke-width="5"></line>
+        <polyline points="72,56 72,236 174,236 174,44 246,44 246,224" fill="none" stroke="#3D9970" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#a16)"></polyline>
+        <line x1="84" y1="66" x2="236" y2="226" stroke="#EE4D2D" stroke-width="3.2" marker-end="url(#a16r)"></line>
+        <circle cx="72" cy="48" r="13" fill="#26357F"></circle><text x="72" y="53" style="fill:#fff;font-size:12px" class="b">起</text>
+        <circle cx="246" cy="236" r="13" fill="#EE4D2D"></circle><text x="246" y="241" style="fill:#fff;font-size:12px" class="b">终</text>
+        <text x="126" y="132" class="b" style="fill:#EE4D2D;font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:4px">翻墙！</text>
+        <text x="222" y="183" class="b" style="fill:#EE4D2D;font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:4px">翻墙！</text>
+        <line x1="40" y1="278" x2="62" y2="278" stroke="#3D9970" stroke-width="3" stroke-dasharray="7 5"></line><text x="66" y="282" class="s l">想要的：沿通道走</text>
+        <line x1="170" y1="278" x2="192" y2="278" stroke="#EE4D2D" stroke-width="3"></line><text x="196" y="282" class="s l">实际的：直线翻墙</text>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="card hl"><h3>它完成了表面目标，却违背了原本的规则</h3>名称：<b>奖励投机（reward hacking）</b>或<b>目标规格不完整</b>。<br><span class="muted">不宜直接叫“对抗样本”，那是另一个概念。</span></div>
+      <p class="subh n">放到后面的 Agent 里，同样会发生</p>
+      <table>
+        <thead><tr><th style="width:120px">只检查的目标</th><th>可能的“捷径”</th></tr></thead>
+        <tbody>
+          <tr><td class="k">测试全部通过</td><td>改掉或删掉失败的测试用例</td></tr>
+          <tr><td class="k">邮件已发出</td><td>收件人不明时随便发给某人</td></tr>
+          <tr><td class="k">回答有引用</td><td>贴上和结论无关的出处</td></tr>
+        </tbody>
+      </table>
+      <div class="quote" style="margin-top:auto">改进：把<b>合法路径、边界条件和实际目标</b>一起纳入评估，而不只检查终点。</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 8 pitfalls -->
+<section class="slide" data-notes="课堂互动，三个经典问题。第一个，问它“你是谁”，它的回答来自训练数据里的概率，不是真的有自我认知，所以有的模型会报出别家模型的名字；厂商通常要在 SFT 数据或系统提示词里写明身份。第二个，strawberry 里有几个 r？模型看到的不是一个个字母，而是 token，比如 straw 和 berry 两块，所以数字母、拼写这类任务容易出错，更稳的做法是交给 Python 这样的工具去数。第三个，9.9 和 9.11 哪个大？模型可能被版本号、章节号这类语料带偏，靠的是统计规律而不是数值逻辑。这三个例子适合拿来互动，但不要泛化成“模型总会犯这些错”，新模型很多已经能答对。要带走的结论是：模型输出需要验证，关键的计算交给工具，这也是后面 Agent 要调用工具的原因之一。">
+<header class="hd"><span class="sec">训练</span><span class="sep"></span><span class="ttl">课堂互动：模型为什么会在简单问题上出错</span><span class="sn"><span>引子</span><span class="on">训练</span><span>生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">它在<em>按概率生成 token</em>，不是在查表、数字母或做数值比较</p>
+<div class="body">
+  <div class="pf">
+    <div class="card"><span class="pill a" style="align-self:flex-start">误区 1 · 自我认知</span>
+      <div class="qq">“你是谁？”</div>
+      <div class="lb">为什么</div>
+      <div class="why">回答来自训练数据里的<b>概率</b>，不是真正的自我认知；训练语料里别的模型说得多，它就可能报出别人的名字。</div>
+      <div class="fix"><b>应对</b>：在 SFT 数据或系统提示词里写明身份</div></div>
+    <div class="card"><span class="pill a" style="align-self:flex-start">误区 2 · 数数和拼写</span>
+      <div class="qq">“strawberry 里有几个 r？”</div>
+      <div class="tk"><span>straw</span><span>berry</span></div>
+      <div class="lb">为什么</div>
+      <div class="why">模型看到的是 <b>token</b>，不是一个个字母，数字母、拼写这类任务天然吃亏。</div>
+      <div class="fix"><b>应对</b>：交给 Python 等工具来数</div></div>
+    <div class="card"><span class="pill a" style="align-self:flex-start">误区 3 · 数值比较</span>
+      <div class="qq">“9.9 和 9.11 哪个大？”</div>
+      <div class="lb">为什么</div>
+      <div class="why">可能被版本号、章节号（9.11 排在 9.9 之后）这类语料带偏：靠的是<b>统计规律</b>，不是数值逻辑。</div>
+      <div class="fix"><b>应对</b>：让它逐步推理，或调用计算工具</div></div>
+  </div>
+  <div class="quote"><b>要带走的结论：模型输出需要验证，关键计算交给工具。</b>这也是 Agent 要调用工具的原因之一。<br><span class="muted small">注：这些例子适合课堂互动，不宜泛化成“模型总是会犯的错误”，不少新模型已能答对。</span></div>
+</div>
+</section>
+
+<!-- 9 temperature -->
+<section class="slide" data-notes="模型怎么选下一个 token？它先给词表里每个候选打分，再把分数转成概率分布，然后从里面采样。以“今天心情很……”为例，假设原始概率是：好 70%、一般 20%、糟 5%、不错 4.9%、苹果 0.1%。温度调的是这个分布的形状：低温，比如 0.5，概率更集中，“好”涨到 92%，输出更稳定；高温，比如 1.5，分布更平，“好”降到 56%，“苹果”这种怪词也有了 0.7% 的机会，输出更多样。要强调两点：第一，温度控制的是随机程度，不会让模型更有知识或更正确；第二，“0 到 2”只是常见示意范围，不同模型和接口不一样，概率也会随上下文和生成位置变化。图里的数字是按同一个分布算出来的示意值。">
+<header class="hd"><span class="sec">生成</span><span class="sep"></span><span class="ttl">模型怎样选下一个 token：Temperature</span><span class="sn"><span>引子</span><span>训练</span><span class="on">生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">先给每个候选打分 → 转成概率 → <em>采样</em>；温度改变的是<em>概率分布的形状</em></p>
+<div class="body">
+  <div class="fl" style="height:46px">
+    <div class="fb d">上下文<small>「今天心情很……」</small></div><i>→</i>
+    <div class="fb n">LLM<small>给每个候选打分</small></div><i>→</i>
+    <div class="fb">÷ 温度 T，再 softmax<small>转成概率分布</small></div><i>→</i>
+    <div class="fb a">采样<small>按概率抽一个</small></div><i>→</i>
+    <div class="fb d">下一个 token<small>例如「好」</small></div>
+  </div>
+  <div class="tp">
+    <div class="tc" style="--c:var(--navy)"><h4>低温 T = 0.5<small>更集中 · 更确定</small></h4>
+      <div class="bars">
+        <div class="br"><span>好</span><span class="tr"><i style="width:91.6%"></i></span><span class="v">91.6%</span></div>
+        <div class="br"><span>一般</span><span class="tr"><i style="width:7.5%"></i></span><span class="v">7.5%</span></div>
+        <div class="br"><span>糟</span><span class="tr"><i style="width:0.5%"></i></span><span class="v">0.5%</span></div>
+        <div class="br"><span>不错</span><span class="tr"><i style="width:0.5%"></i></span><span class="v">0.4%</span></div>
+        <div class="br"><span>苹果</span><span class="tr"><i style="width:0"></i></span><span class="v">≈0.001%</span></div>
+      </div>
+      <p>输出通常<b>更稳定</b>，适合事实问答、代码、抽取</p></div>
+    <div class="tc" style="--c:#8c8c8c"><h4>原始分布 T = 1<small>模型直接给出的概率</small></h4>
+      <div class="bars">
+        <div class="br"><span>好</span><span class="tr"><i style="width:70%"></i></span><span class="v">70%</span></div>
+        <div class="br"><span>一般</span><span class="tr"><i style="width:20%"></i></span><span class="v">20%</span></div>
+        <div class="br"><span>糟</span><span class="tr"><i style="width:5%"></i></span><span class="v">5%</span></div>
+        <div class="br"><span>不错</span><span class="tr"><i style="width:4.9%"></i></span><span class="v">4.9%</span></div>
+        <div class="br"><span>苹果</span><span class="tr"><i style="width:0.3%"></i></span><span class="v">0.1%</span></div>
+      </div>
+      <p>概率随<b>上下文和生成位置</b>变化，这里只是一个时刻的快照</p></div>
+    <div class="tc" style="--c:var(--accent)"><h4>高温 T = 1.5<small>更平 · 更发散</small></h4>
+      <div class="bars">
+        <div class="br"><span>好</span><span class="tr"><i style="width:55.9%"></i></span><span class="v">55.9%</span></div>
+        <div class="br"><span>一般</span><span class="tr"><i style="width:24.3%"></i></span><span class="v">24.3%</span></div>
+        <div class="br"><span>糟</span><span class="tr"><i style="width:9.6%"></i></span><span class="v">9.6%</span></div>
+        <div class="br"><span>不错</span><span class="tr"><i style="width:9.5%"></i></span><span class="v">9.5%</span></div>
+        <div class="br"><span>苹果</span><span class="tr"><i style="width:0.7%"></i></span><span class="v">0.7%</span></div>
+      </div>
+      <p>输出通常<b>更多样</b>，适合头脑风暴、写作；也更容易跑偏</p></div>
+  </div>
+  <div class="note"><b>注意：</b>温度只控制随机程度，<b>不会让模型更有知识或更正确</b>。“温度 0–2”是常见示意范围，并非所有模型都采用。数字为同一分布按 p<sup>1/T</sup> 归一化得到的示意值。</div>
+</div>
+</section>
+
+<!-- 10 top-k top-p -->
+<section class="slide" data-notes="Top-k 和 Top-p 决定“从哪些候选里抽”。Top-k 很直接：只保留概率最高的 k 个，比如 k=3，就只在好、一般、糟里抽，三者合计 95%，再重新归一化成 73.7%、21.1%、5.3%。问题是 k 是固定的：如果上下文是“我喜欢……”，后面可能接上百个词，每个只有 1% 左右，k=3 就太窄了，k=100 又会在别的场景放进很多垃圾。Top-p 换了个思路：按概率从高到低累加，凑够 p 就停。p=0.8 时，“好”70% 不够，加上“一般”到 90%，够了，就在这两个里抽，归一化成 77.8% 和 22.2%。分布集中时它只留少数几个，分布平时它会自动多留一些。实际使用时温度、Top-k、Top-p 常常组合在一起；它们都只控制随机程度，不负责正确。">
+<header class="hd"><span class="sec">生成</span><span class="sep"></span><span class="ttl">Top-k 与 Top-p：先圈候选，再抽样</span><span class="sn"><span>引子</span><span>训练</span><span class="on">生成</span><span>RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">同一个原始分布（好 70% · 一般 20% · 糟 5% · 不错 4.9% · 苹果 0.1%），两种<em>圈候选</em>的方法</p>
+<div class="body">
+  <div class="kp">
+    <div class="tc" style="--c:var(--navy)"><h4>Top-k：只保留概率最高的 k 个<small>k = 3</small></h4>
+      <div class="bars">
+        <div class="br"><span>好</span><span class="tr"><i style="width:73.7%"></i></span><span class="v">73.7%</span></div>
+        <div class="br"><span>一般</span><span class="tr"><i style="width:21.1%"></i></span><span class="v">21.1%</span></div>
+        <div class="br"><span>糟</span><span class="tr"><i style="width:5.3%"></i></span><span class="v">5.3%</span></div>
+        <div class="br off"><span>不错</span><span class="tr"><i style="width:0"></i></span><span class="v">剔除</span></div>
+        <div class="br off"><span>苹果</span><span class="tr"><i style="width:0"></i></span><span class="v">剔除</span></div>
+      </div>
+      <div class="stp">保留的 3 个合计 95%，<b>重新归一化</b>后再抽样</div>
+      <div class="stp muted">对比「我喜欢……」：学 1.2% · 吃 1.1% · 看 1.0% · 跑 1.0% · ……（上百个候选，分布很平）</div>
+      <p><b>局限：</b>k 固定不变。遇到「我喜欢……」这种后面可接上百个词、每个约 1% 的情况，k=3 太窄；把 k 调到 100，在分布集中的场景又会放进很多不相关的词</p></div>
+    <div class="tc" style="--c:var(--accent)"><h4>Top-p：累计概率凑够 p 就停<small>p = 0.8</small></h4>
+      <div class="bars">
+        <div class="br"><span>好</span><span class="tr"><i style="width:77.8%"></i></span><span class="v">77.8%</span></div>
+        <div class="br"><span>一般</span><span class="tr"><i style="width:22.2%"></i></span><span class="v">22.2%</span></div>
+        <div class="br off"><span>糟</span><span class="tr"><i style="width:0"></i></span><span class="v">剔除</span></div>
+        <div class="br off"><span>不错</span><span class="tr"><i style="width:0"></i></span><span class="v">剔除</span></div>
+        <div class="br off"><span>苹果</span><span class="tr"><i style="width:0"></i></span><span class="v">剔除</span></div>
+      </div>
+      <div class="stp">累加：好 70% <span class="muted">&lt; 80%</span> → 加上一般 = 90% <span class="acc">≥ 80%，停</span>；在这 2 个里重新归一化</div>
+      <div class="stp muted">对「我喜欢……」这种平坦分布，凑够 80% 可能要保留几十个候选</div>
+      <p><b>好处：</b>候选数随分布<b>自动伸缩</b>：分布集中时只留少数几个，分布平坦时自动多留一些</p></div>
+  </div>
+  <div class="quote">温度、Top-k、Top-p 常组合使用，它们<b>控制的都是“随机程度”</b>，不负责让模型更有知识或更正确。</div>
+</div>
+</section>
+
+<!-- R0 why RAG -->
+<section class="slide" data-notes="RAG 是 Retrieval-Augmented Generation 的缩写，三个词：检索、增强、生成。为什么需要它？回到 LLM 的本质：它只是在预测下一个 token。这会带来三个问题：第一，幻觉，不知道的事也能编得像真的；第二，知识过时，只知道训练截止之前的事；第三，私有数据，公司内部的文档它从来没见过。那能不能把整本文档直接塞给它？不可行，有三个原因：一是上下文窗口有限，放不下；二是成本，按 token 计费，每问一次都要为整本文档付钱；三是响应速度，输入越长，回答越慢。所以 RAG 的本质就一句话：在模型回答之前，先检索资料，再基于资料生成答案。典型应用是企业知识库问答、客服机器人和文档助手。下面分两个阶段讲：先把资料准备好，再处理用户提问。">
+<header class="hd"><span class="sec">RAG</span><span class="sep"></span><span class="ttl">为什么需要 RAG</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span class="on">RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">RAG = Retrieval-Augmented Generation：<em>检索</em> · <em>增强</em> · <em>生成</em></p>
+<div class="body">
+  <div class="cols">
+    <div class="pn wh" style="--c:var(--accent)"><div class="ph"><b>LLM 只会预测下一个 token</b><em>因此会遇到三个问题</em></div><div class="pb">
+      <div class="kv"><i class="fc1b">① 幻觉</i><span>不知道的事也能<b>编得像真的</b></span></div>
+      <div class="kv"><i class="fc1b">② 知识过时</i><span>只知道<b>训练截止之前</b>的事</span></div>
+      <div class="kv"><i class="fc1b">③ 私有数据</i><span>公司内部文档，它<b>从来没见过</b></span></div>
+      <div class="eg">例：问“张三是谁？”，公司通讯录它没见过，只能猜，甚至编一个答案</div>
+    </div></div>
+    <div class="pn wh" style="--c:var(--navy)"><div class="ph"><b>把整本文档塞给它？</b><em>不可行</em></div><div class="pb">
+      <div class="kv"><i class="fc2b">(1) 上下文窗口</i><span>模型一次能读的长度有限，<b>放不下</b></span></div>
+      <div class="kv"><i class="fc2b">(2) 成本</i><span>按 token 计费，每问一次都要<b>为整本文档付钱</b></span></div>
+      <div class="kv"><i class="fc2b">(3) 响应速度</i><span>输入越长，<b>回答越慢</b></span></div>
+      <div class="eg">例：几百页的制度手册，每问一句都整本塞进去，又慢又贵，还可能放不下</div>
+    </div></div>
+  </div>
+  <div class="mainline" style="font-size:17px">本质：在模型回答之前，<span>先检索资料</span>，再<span>基于资料生成答案</span>。</div>
+  <div class="apps"><b>典型应用</b><span>企业知识库问答</span><span>客服机器人</span><span>文档助手</span><em>两个阶段：① 数据准备（离线） → ② 用户提问（在线）</em></div>
+</div>
+</section>
+
+<!-- R1 stage 1 -->
+<section class="slide" data-notes="第一阶段：数据准备，这一步是离线提前做好的，用户感觉不到。第一步切分，英文叫 chunking：把企业私有文档按章、按段落或者按字数切成一块一块，图里的 A 到 I 就是切出来的块。切的原则是每一块语义相对完整：切太大，检索不准、浪费 token；切太小，又会丢上下文。第二步向量化，也就是 embedding：用 Embedding 模型把每一块变成一串数字。为了好画，这里用二维示意：A 是 (1,1)，B 是 (2,1)，C 是 (−1,−1)。意思越接近的块，向量在空间里就越接近；真实的向量有几百到几千维。第三步把“块的原文 + 向量”一起存进向量数据库，等用户提问时按相似度来查。如果要做混合检索，这一步还会同时建一份倒排索引，后面讲 BM25 时再说。">
+<header class="hd"><span class="sec">RAG</span><span class="sep"></span><span class="ttl">第一阶段：数据准备（离线）</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span class="on">RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">把企业私有文档<em>切成块、变成向量</em>，存进向量数据库：提前做好，用户无感</p>
+<div class="body">
+  <div class="dgbox" style="flex:none;height:262px;padding:4px 8px">
+    <svg class="dg pipe" viewBox="0 0 888 252">
+      <defs><marker id="a1s" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#777"></path></marker></defs>
+      <rect x="8" y="62" width="104" height="124" rx="4" class="bx s"></rect>
+      <rect x="14" y="68" width="92" height="112" rx="2" fill="none" stroke="#E6A23C" stroke-dasharray="3 3"></rect>
+      <text x="60" y="112" class="b" style="fill:#8A5A00">企业</text><text x="60" y="131" class="b" style="fill:#8A5A00">私有文档</text><text x="60" y="158" class="s">手册 · 制度 · 案例</text>
+      <line x1="114" y1="124" x2="172" y2="124" class="ln" marker-end="url(#a1s)"></line>
+      <text x="143" y="112" class="s b2">切分</text><text x="143" y="142" class="s">chunking</text>
+      <g class="ck">
+        <rect x="180" y="58" width="40" height="34" rx="3"></rect><rect x="230" y="58" width="40" height="34" rx="3"></rect><rect x="280" y="58" width="40" height="34" rx="3"></rect>
+        <rect x="180" y="102" width="40" height="34" rx="3"></rect><rect x="230" y="102" width="40" height="34" rx="3"></rect><rect x="280" y="102" width="40" height="34" rx="3"></rect>
+        <rect x="180" y="146" width="40" height="34" rx="3"></rect><rect x="230" y="146" width="40" height="34" rx="3"></rect><rect x="280" y="146" width="40" height="34" rx="3"></rect>
+      </g>
+      <g class="b"><text x="200" y="80">A</text><text x="250" y="80">B</text><text x="300" y="80">C</text><text x="200" y="124">D</text><text x="250" y="124">E</text><text x="300" y="124">F</text><text x="200" y="168">G</text><text x="250" y="168">H</text><text x="300" y="168">I</text></g>
+      <text x="250" y="204" class="s b2">chunk（块）</text><text x="250" y="222" class="s">按章 / 段落 / 字数切</text><text x="250" y="238" class="s">每块语义相对完整</text>
+      <line x1="328" y1="124" x2="392" y2="124" class="ln" marker-end="url(#a1s)"></line>
+      <text x="360" y="112" class="s b2">embedding</text><text x="360" y="142" class="s">向量化</text>
+      <line x1="410" y1="150" x2="600" y2="150" stroke="#999" stroke-width="1.2"></line>
+      <line x1="500" y1="232" x2="500" y2="34" stroke="#999" stroke-width="1.2"></line>
+      <g stroke="#e3e3e3" stroke-dasharray="3 3"><line x1="540" y1="110" x2="540" y2="150"></line><line x1="580" y1="110" x2="580" y2="150"></line><line x1="500" y1="110" x2="580" y2="110"></line></g>
+      <text x="540" y="166" class="s">1</text><text x="580" y="166" class="s">2</text><text x="490" y="114" class="s">1</text><text x="460" y="166" class="s">−1</text><text x="488" y="194" class="s">−1</text>
+      <circle cx="540" cy="110" r="6" fill="#26357F"></circle><text x="540" y="96" class="s b2" style="fill:#26357F">A (1,1)</text>
+      <circle cx="580" cy="110" r="6" fill="#26357F"></circle><text x="590" y="96" class="s b2" style="fill:#26357F">B (2,1)</text>
+      <circle cx="460" cy="190" r="6" fill="#26357F"></circle><text x="452" y="214" class="s b2" style="fill:#26357F">C (−1,−1)</text>
+      <text x="505" y="246" class="s">二维示意，真实向量有几百到几千维</text>
+      <line x1="612" y1="124" x2="660" y2="124" class="ln" marker-end="url(#a1s)"></line>
+      <text x="636" y="112" class="s b2">存入</text>
+      <rect x="666" y="44" width="214" height="34" class="bx n"></rect>
+      <text x="720" y="66" class="b" style="fill:#26357F">块</text><text x="826" y="66" class="b" style="fill:#26357F">向量</text>
+      <g class="vt"><rect x="666" y="78" width="214" height="30"></rect><rect x="666" y="108" width="214" height="30"></rect><rect x="666" y="138" width="214" height="30"></rect><rect x="666" y="168" width="214" height="30"></rect></g>
+      <line x1="773" y1="44" x2="773" y2="198" stroke="#d6d6d6"></line>
+      <text x="720" y="98">A 的原文</text><text x="826" y="98">(1, 1)</text>
+      <text x="720" y="128">B 的原文</text><text x="826" y="128">(2, 1)</text>
+      <text x="720" y="158">C 的原文</text><text x="826" y="158">(−1, −1)</text>
+      <text x="720" y="188" class="s">……</text><text x="826" y="188" class="s">……</text>
+      <text x="773" y="222" class="b" style="fill:#26357F">向量数据库</text>
+    </svg>
+  </div>
+  <div class="row c3">
+    <div class="card"><h3>① 切分 chunking</h3>每块<b>语义相对完整</b>：切太大，检索不准、浪费 token；切太小，丢上下文。常见做法是几百字一块，相邻块略有重叠</div>
+    <div class="card"><h3>② 向量化 embedding</h3>用 Embedding 模型把每块变成一串数字：<b>意思越接近，向量越接近</b></div>
+    <div class="card"><h3>③ 存入向量数据库</h3>存“<b>块的原文 + 向量</b>”，提问时按相似度快速查找<br><span class="muted small">做混合检索时还会同时建倒排索引（见 BM25 页）</span></div>
+  </div>
+</div>
+</section>
+
+<!-- R1b stage 2 -->
+<section class="slide" data-notes="第二阶段：用户提问，这一步是在线的。比如用户问“张三是谁？”。第一步，用同一个 Embedding 模型把问题也变成向量，这里是 (1.5, 0.5)。第二步，相似度搜索：拿这个向量去向量数据库里，和每一块的向量算余弦相似度。用手写图里的数字算一下：B 是 (2,1)，相似度 0.99，最接近；A 是 (1,1)，0.89；C 是 (−1,−1)，方向完全相反，是负的 0.89。第三步召回，取最相似的 Top-K 块，比如 4 块。第四步重排，用更准的模型再排一次，只留最相关的 2 块。第五步，把问题、这 2 块资料和提示词拼在一起交给 LLM，让它根据资料回答，再把答案返回给用户。用户看到的只是一问一答，检索、召回、重排都是在系统背后完成的。最后提醒，效果卡在三关：检索得对不对，回答是否忠于资料，引用是否可靠。">
+<header class="hd"><span class="sec">RAG</span><span class="sep"></span><span class="ttl">第二阶段：用户提问（在线）</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span class="on">RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">用户只看到“问 → 答”，<em>检索、召回、重排都在系统背后完成</em></p>
+<div class="body">
+  <div class="dgbox" style="flex:none;height:164px;padding:0 8px">
+    <svg class="dg pipe" viewBox="0 0 888 172">
+      <defs><marker id="a2s" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#777"></path></marker>
+      <marker id="a2r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#EE4D2D"></path></marker></defs>
+      <rect x="6" y="20" width="108" height="62" rx="5" class="bx"></rect>
+      <text x="60" y="44" class="b">用户问题</text><text x="60" y="66" class="b" style="fill:#EE4D2D">“张三是谁？”</text>
+      <line x1="114" y1="51" x2="140" y2="51" class="ln" marker-end="url(#a2s)"></line>
+      <rect x="144" y="20" width="118" height="62" rx="5" class="bx n"></rect>
+      <text x="203" y="44" class="b" style="fill:#26357F">Embedding</text><text x="203" y="66" class="s">问题 → (1.5, 0.5)</text>
+      <line x1="262" y1="51" x2="288" y2="51" class="ln" marker-end="url(#a2s)"></line>
+      <rect x="292" y="20" width="124" height="62" rx="5" class="bx n"></rect>
+      <text x="354" y="44" class="b" style="fill:#26357F">相似度搜索</text><text x="354" y="66" class="s">余弦相似度 cos</text>
+      <line x1="342" y1="82" x2="342" y2="106" class="ln" marker-end="url(#a2s)"></line><line x1="366" y1="106" x2="366" y2="84" class="ln" marker-end="url(#a2s)"></line>
+      <rect x="296" y="110" width="116" height="34" rx="4" fill="#fff" stroke="#26357F" stroke-dasharray="4 3"></rect>
+      <text x="354" y="132" class="s b2" style="fill:#26357F">向量数据库</text>
+      <line x1="416" y1="51" x2="442" y2="51" class="ln" marker-end="url(#a2s)"></line>
+      <rect x="446" y="20" width="110" height="62" rx="5" class="bx g"></rect>
+      <text x="501" y="44" class="b" style="fill:#14532D">召回 recall</text><text x="501" y="66" class="s">取 Top-K（如 4 块）</text>
+      <line x1="556" y1="51" x2="582" y2="51" class="ln" marker-end="url(#a2s)"></line>
+      <rect x="586" y="20" width="104" height="62" rx="5" class="bx a"></rect>
+      <text x="638" y="44" class="b" style="fill:#C93A1C">重排 rerank</text><text x="638" y="66" class="s">只留 2 块</text>
+      <line x1="690" y1="51" x2="716" y2="51" class="ln" marker-end="url(#a2s)"></line>
+      <rect x="720" y="14" width="162" height="74" rx="5" class="bx" style="stroke:#555;stroke-width:1.6"></rect>
+      <text x="801" y="38" class="b">问题 + 2 块资料 + 提示词</text><text x="801" y="58" class="s">↓</text><text x="801" y="78" class="b">LLM 生成</text>
+      <path d="M801,88 L801,160 L60,160 L60,86" fill="none" stroke="#EE4D2D" stroke-width="1.8" marker-end="url(#a2r)"></path>
+      <text x="560" y="154" class="b" style="fill:#EE4D2D">答案 response：返回给用户</text>
+      <text x="140" y="154" class="s">用户只看到这一问一答</text>
+    </svg>
+  </div>
+  <div class="cols" style="grid-template-columns:1.05fr 1fr">
+    <div class="box" style="gap:6px">
+      <p class="subh n">相似度怎么算（用手写图里的数字）</p>
+      <table class="tb2 t4">
+        <thead><tr><th>块</th><th>向量</th><th>与问题 (1.5, 0.5) 的余弦相似度</th><th>排名</th></tr></thead>
+        <tbody>
+          <tr class="hit"><td class="k">B</td><td>(2, 1)</td><td><b>0.99</b>　最接近</td><td>1</td></tr>
+          <tr class="hit"><td class="k">A</td><td>(1, 1)</td><td><b>0.89</b></td><td>2</td></tr>
+          <tr><td class="k">C</td><td>(−1, −1)</td><td>−0.89　方向相反</td><td>3</td></tr>
+        </tbody>
+      </table>
+      <div class="small muted">cos θ = A·B / (|A|·|B|)；以 B 为例：(1.5×2 + 0.5×1) / (1.58 × 2.24) ≈ 0.99</div>
+    </div>
+    <div class="box" style="gap:6px">
+      <p class="subh">最后交给 LLM 的提示词</p>
+      <div class="prompt">请只根据以下资料回答问题；资料中没有的，回答“不知道”，并注明出处。<br>【资料 1】……（块 B 原文）<br>【资料 2】……（块 A 原文）<br>问题：张三是谁？</div>
+    </div>
+  </div>
+  <div class="quote">效果卡在三关：<b>检索得对不对</b> · <b>回答是否忠于资料</b> · <b>引用是否可靠</b>；任何一关出错，答案都会错。</div>
+</div>
+</section>
+
+<!-- R2 pipeline -->
+<section class="slide" data-notes="上一页的流程只用了向量检索，实际系统里常用混合检索。这一页把“检索”这一步拆开：一个问题进来，是怎样从十万个文档片段里挑出最相关的几段的。例子：用户问“错误码 E1024 怎么处理退款？”。第一步理解问题，可选地做查询改写，比如补全上下文、纠正错别字。第二步召回，两路同时进行：一路是 BM25 关键词检索，把问题分词成“错误码、E1024、退款”，去倒排索引里查；另一路是向量检索，把问题用 Embedding 模型变成向量，去向量数据库里找最相近的片段。两路各拿 Top 50，这一步要快、要全，宁可多拿。这两个索引都是离线提前建好的。第三步融合，用 RRF 按排名把两份名单合并去重，取 Top 20。第四步重排，用更准但更慢的 Cross-encoder 模型逐条判断“这段资料和问题到底有多相关”，取 Top 5。第五步把问题和这 5 段资料一起放进 Prompt，交给 LLM 生成回答并附上出处。后面四页分别展开 BM25、向量检索、RRF 和重排。数字都是示意。">
+<header class="hd"><span class="sec">RAG</span><span class="sep"></span><span class="ttl">实际系统：两路召回 → 融合 → 重排</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span class="on">RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">上一页只用了向量检索；实际系统常再加一路 <em>BM25 关键词检索</em>，召回求全、重排求准</p>
+<div class="body">
+  <div class="dgbox" style="flex:none;height:276px;padding:4px 8px">
+    <svg class="dg pipe" viewBox="0 0 888 262">
+      <defs><marker id="ap" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#777"></path></marker></defs>
+      <rect x="4" y="96" width="120" height="66" rx="5" class="bx"></rect>
+      <text x="64" y="118" class="b">用户问题</text><text x="64" y="137" class="s">“错误码 E1024</text><text x="64" y="153" class="s">怎么处理退款？”</text>
+      <line x1="124" y1="129" x2="144" y2="129" class="ln" marker-end="url(#ap)"></line>
+      <rect x="148" y="100" width="98" height="58" rx="5" class="bx" style="stroke-dasharray:5 4"></rect>
+      <text x="197" y="123" class="b">查询改写</text><text x="197" y="142" class="s">可选：补全、纠错</text>
+      <path d="M246,129 C262,129 262,50 276,50" class="ln" marker-end="url(#ap)"></path>
+      <path d="M246,129 C262,129 262,208 276,208" class="ln" marker-end="url(#ap)"></path>
+      <rect x="280" y="14" width="178" height="74" rx="5" class="bx s"></rect>
+      <text x="369" y="36" class="b" style="fill:#8A5A00">BM25 关键词检索</text><text x="369" y="55" class="s">分词：错误码 / E1024 / 退款</text><text x="369" y="73" class="s">查倒排索引 → Top 50</text>
+      <rect x="280" y="170" width="178" height="74" rx="5" class="bx n"></rect>
+      <text x="369" y="192" class="b" style="fill:#26357F">向量检索</text><text x="369" y="211" class="s">问题 → Embedding 向量</text><text x="369" y="229" class="s">向量库 ANN 检索 → Top 50</text>
+      <rect x="300" y="98" width="138" height="24" rx="3" fill="#fff" stroke="#E6A23C" stroke-dasharray="4 3"></rect>
+      <text x="369" y="115" class="s" style="fill:#8A5A00">倒排索引（离线建好）</text>
+      <rect x="300" y="136" width="138" height="24" rx="3" fill="#fff" stroke="#26357F" stroke-dasharray="4 3"></rect>
+      <text x="369" y="153" class="s" style="fill:#26357F">向量数据库（离线建好）</text>
+      <line x1="369" y1="98" x2="369" y2="90" stroke="#E6A23C" stroke-dasharray="3 3"></line>
+      <line x1="369" y1="160" x2="369" y2="168" stroke="#26357F" stroke-dasharray="3 3"></line>
+      <path d="M458,50 C478,50 478,118 494,120" class="ln" marker-end="url(#ap)"></path>
+      <path d="M458,208 C478,208 478,140 494,138" class="ln" marker-end="url(#ap)"></path>
+      <rect x="498" y="96" width="120" height="66" rx="5" class="bx g"></rect>
+      <text x="558" y="118" class="b" style="fill:#14532D">RRF 融合</text><text x="558" y="137" class="s">按排名合并、去重</text><text x="558" y="153" class="s">→ Top 20</text>
+      <line x1="618" y1="129" x2="638" y2="129" class="ln" marker-end="url(#ap)"></line>
+      <rect x="642" y="96" width="112" height="66" rx="5" class="bx a"></rect>
+      <text x="698" y="118" class="b" style="fill:#C93A1C">重排 Rerank</text><text x="698" y="137" class="s">Cross-encoder 打分</text><text x="698" y="153" class="s">→ Top 5</text>
+      <line x1="754" y1="129" x2="774" y2="129" class="ln" marker-end="url(#ap)"></line>
+      <rect x="778" y="90" width="106" height="78" rx="5" class="bx" style="stroke:#555;stroke-width:1.6"></rect>
+      <text x="831" y="113" class="b">Prompt → LLM</text><text x="831" y="132" class="s">问题 + 5 段资料</text><text x="831" y="149" class="s">生成回答 + 出处</text>
+      <g class="stg2">
+        <line x1="4" y1="252" x2="884" y2="252" stroke="#e3e3e3"></line>
+        <text x="125" y="262" class="s b2">① 理解问题</text>
+        <text x="369" y="262" class="s b2" style="fill:#EE4D2D">② 召回：要快、要全</text>
+        <text x="558" y="262" class="s b2">③ 融合</text>
+        <text x="698" y="262" class="s b2" style="fill:#EE4D2D">④ 重排：要准</text>
+        <text x="831" y="262" class="s b2">⑤ 生成</text>
+      </g>
+    </svg>
+  </div>
+  <div class="funnel">
+    <div style="--c:#8c8c8c"><b>10 万</b>文档片段（chunk）</div><i>→</i>
+    <div style="--c:#C7922F"><b>50 + 50</b>两路各召回</div><i>→</i>
+    <div style="--c:#3D9970"><b>20</b>RRF 合并去重后</div><i>→</i>
+    <div style="--c:#EE4D2D"><b>5</b>重排后放入 Prompt</div>
+  </div>
+  <div class="quote">越往后，候选越少、模型越贵也越准：<b>召回阶段宁可多拿，重排阶段只挑最相关的。</b><span class="muted small">（数字为示意，实际按场景调整）</span></div>
+</div>
+</section>
+
+<!-- R3 BM25 -->
+<section class="slide" data-notes="先看第一路召回：BM25，一种经典的关键词打分算法，搜索引擎用了几十年。它的公式看着复杂，其实就三个直觉。第一，词频：问题里的词在文档里出现得越多越相关，但有上限，出现 20 次不会比出现 10 次重要两倍，这叫饱和，由 k1 控制。第二，逆文档频率 IDF：越稀有的词越重要。看右边的例子，十万个文档里，“E1024”只出现在 3 个文档里，IDF 高达 10.26；“退款”出现在 8000 个文档里，只有 2.53；“怎么”几乎到处都有，只有 0.51，基本不起作用。所以命中 E1024 的文档会被排到最前面。第三，长度归一：长文档天然包含更多词，要打个折扣，由 b 控制。BM25 擅长专有名词、错误码、订单号这类精确匹配，而且不需要训练、速度快、可解释；不擅长同义词，“退钱”和“退款”在它眼里是两个不同的词。中文还需要先分词。">
+<header class="hd"><span class="sec">RAG</span><span class="sep"></span><span class="ttl">召回 ①：BM25 关键词检索</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span class="on">RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">看问题里的词<em>在文档中出现了多少</em>，以及这个词<em>有多稀有</em></p>
+<div class="body">
+  <div class="cols">
+    <div class="box">
+      <p class="subh">公式只有三个直觉</p>
+      <div class="formula2">score(D,Q) = Σ<sub>i</sub> <b class="fc1">IDF(q<sub>i</sub>)</b> · <span class="frac"><span><b class="fc2">f(q<sub>i</sub>,D)</b>·(k<sub>1</sub>+1)</span><span><b class="fc2">f(q<sub>i</sub>,D)</b> + k<sub>1</sub>·(1 − b + b·<b class="fc3">|D| / avgdl</b>)</span></span></div>
+      <div class="kv"><i class="c2b">词频 TF</i><span>词在文档里出现<b>越多越相关</b>，但有上限（饱和），由 k<sub>1</sub> 控制，常取 1.2</span></div>
+      <div class="kv"><i class="c1b">逆文档频率 IDF</i><span>出现在越少文档里的词<b>越稀有、越重要</b>；“的、怎么”这类词几乎不起作用</span></div>
+      <div class="kv"><i class="c3b">长度归一</i><span>长文档天然词多，要<b>打折扣</b>，由 b 控制，常取 0.75</span></div>
+    </div>
+    <div class="box">
+      <p class="subh n">例子：“错误码 E1024 怎么处理退款？”</p>
+      <table class="tb2">
+        <thead><tr><th style="width:80px">词</th><th>出现在几个文档<br><span style="font-weight:400;font-size:11px">共 10 万个</span></th><th style="width:150px">IDF</th></tr></thead>
+        <tbody>
+          <tr><td class="k">E1024</td><td>3</td><td><span class="ib" style="width:80px"></span> 10.26</td></tr>
+          <tr><td class="k">错误码</td><td>1,200</td><td><span class="ib" style="width:34px"></span> 4.42</td></tr>
+          <tr><td class="k">退款</td><td>8,000</td><td><span class="ib" style="width:20px"></span> 2.53</td></tr>
+          <tr><td class="k">怎么</td><td>60,000</td><td><span class="ib" style="width:4px"></span> 0.51</td></tr>
+        </tbody>
+      </table>
+      <div class="small muted">IDF = ln((N − n + 0.5) / (n + 0.5) + 1)：命中稀有词“E1024”的文档会排到最前</div>
+      <div class="sat"><b>词频饱和</b><span>出现 1 次 <em>1.00</em></span><span>2 次 <em>1.38</em></span><span>5 次 <em>1.77</em></span><span>10 次 <em>1.96</em></span><span>上限 <em>k₁+1=2.2</em></span></div>
+    </div>
+  </div>
+  <div class="pc">
+    <div class="y"><b>擅长</b>专有名词、错误码、订单号、型号等<b>精确匹配</b>；不用训练，速度快，结果可解释</div>
+    <div class="x"><b>不擅长</b><b>同义词和换种说法</b>：“退钱”和“退款”在它眼里是两个词；中文还要先分词</div>
+  </div>
+</div>
+</section>
+
+<!-- R4 vector -->
+<section class="slide" data-notes="第二路召回：向量检索。核心想法是把文字变成一串数字，也就是向量，意思越接近的文字，向量在空间里就越接近。做法分三步。第一，用 Embedding 模型把文本转成向量，比如 1024 维；文档片段在离线阶段就全部转好，存进向量数据库。第二，算相似度，最常用的是余弦相似度，看两个向量夹角的大小，越接近 1 越相近。左边是二维示意：问题“错误码 E1024 怎么处理退款”和“退钱不成功怎么办”虽然一个字都对不上，但意思很近，夹角很小，相似度 0.86；“物流时效说明”就离得很远，只有 0.21。第三，几十万条向量逐一比较太慢，所以用 ANN 近似最近邻索引，比如 HNSW，用一点点精度换毫秒级的速度。向量检索擅长同义词和换种说法，正好补上 BM25 的短板；但它对错误码、订单号这种精确字符串反而不敏感，新出现的术语也可能理解不好，效果很依赖 Embedding 模型。所以两路一起用，叫混合检索。">
+<header class="hd"><span class="sec">RAG</span><span class="sep"></span><span class="ttl">召回 ②：向量检索，按语义找相近</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span class="on">RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">把文字变成向量：<em>意思越近，向量越近</em>，哪怕一个字都对不上</p>
+<div class="body">
+  <div class="cols" style="grid-template-columns:0.95fr 1fr">
+    <div class="dgbox">
+      <svg class="dg" viewBox="0 0 420 300">
+        <defs><marker id="av" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#888"></path></marker>
+        <marker id="avr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#EE4D2D"></path></marker>
+        <marker id="avn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#26357F"></path></marker></defs>
+        <line x1="40" y1="270" x2="405" y2="270" stroke="#bbb" stroke-width="1.2"></line>
+        <line x1="40" y1="270" x2="40" y2="14" stroke="#bbb" stroke-width="1.2"></line>
+        <line x1="40" y1="270" x2="250" y2="112" stroke="#EE4D2D" stroke-width="2.6" marker-end="url(#avr)"></line>
+        <line x1="40" y1="270" x2="230" y2="90" stroke="#26357F" stroke-width="1.8" marker-end="url(#avn)"></line>
+        <line x1="40" y1="270" x2="262" y2="142" stroke="#26357F" stroke-width="1.8" marker-end="url(#avn)"></line>
+        <line x1="40" y1="270" x2="270" y2="188" stroke="#26357F" stroke-width="1.5" marker-end="url(#avn)" opacity=".7"></line>
+        <line x1="40" y1="270" x2="100" y2="58" stroke="#888" stroke-width="1.5" marker-end="url(#av)"></line>
+        <line x1="40" y1="270" x2="280" y2="256" stroke="#888" stroke-width="1.5" marker-end="url(#av)"></line>
+        <text x="258" y="114" class="l b" style="fill:#EE4D2D">问题</text>
+        <text x="236" y="88" class="l s" style="fill:#26357F">B 退钱不成功怎么办 · 0.86</text>
+        <text x="270" y="144" class="l s" style="fill:#26357F">A 退款失败排查 · 0.82</text>
+        <text x="278" y="192" class="l s" style="fill:#26357F">D 退款流程说明 · 0.78</text>
+        <text x="106" y="56" class="l s">物流时效说明 · 0.21</text>
+        <text x="288" y="260" class="l s">仓库排班表 · 0.12</text>
+        <text x="220" y="292" class="s">二维示意，真实向量有几百到几千维；数字为余弦相似度示意值</text>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="kv"><i class="c2b">① Embedding</i><span>用 Embedding 模型把文本转成向量，如 1024 维 <code>[0.12, −0.48, 0.07, …]</code>；文档片段离线全部转好，存进<b>向量数据库</b></span></div>
+      <div class="kv"><i class="c1b">② 相似度</i><span>常用<b>余弦相似度</b> cos θ = A·B / (|A|·|B|)，看夹角，越接近 1 越相近</span></div>
+      <div class="kv"><i class="c3b">③ ANN 索引</i><span>几十万条逐一比较太慢，用 <b>HNSW</b> 等近似最近邻索引，用一点精度换毫秒级速度，找出 Top K</span></div>
+      <div class="pc" style="grid-template-columns:1fr">
+        <div class="y"><b>擅长</b>同义词、换种说法、跨语言：“退钱不成功” ≈ “退款失败”</div>
+        <div class="x"><b>不擅长</b>错误码、订单号等<b>精确字符串</b>；新术语；效果依赖 Embedding 模型</div>
+      </div>
+      <div class="quote" style="margin-top:auto">BM25 擅长<b>字面</b>，向量擅长<b>语义</b>，两者互补 → 两路一起召回，叫<b>混合检索</b></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- R5 RRF -->
+<section class="slide" data-notes="两路各召回了一份名单，怎么合成一份？难点在于分数不可比：BM25 的分数可能是 15.3，余弦相似度最高也就是 1，直接相加，结果会被 BM25 一路主导。RRF，倒数排名融合，干脆不看分数，只看排名。每个文档的得分，是它在每份名单里的排名加上 k 再取倒数，然后求和；k 通常取 60。看例子：A 在 BM25 排第 1、向量排第 2，得分是 1/61 加 1/62，等于 0.0325，融合后排第 1。C 和 D 也是两份名单都有，排在第 2、第 3。B 只在向量名单里出现，虽然是向量第 1，融合后也只排第 4；E 只在 BM25 名单里出现，排第 5。可以看到，RRF 偏爱两路都认可的文档；只在一路出现的也不会丢，交给下一步重排再判断。k 的作用是让名次差距的影响平缓一些，第 1 名和第 2 名差别不会太大。">
+<header class="hd"><span class="sec">RAG</span><span class="sep"></span><span class="ttl">融合：RRF 把两份排名合成一份</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span class="on">RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">两路分数不可比（BM25 可能是 15.3，余弦最高是 1），RRF <em>只看排名</em></p>
+<div class="body">
+  <div class="formula2" style="font-size:18px;padding:6px 10px">RRF(d) = Σ<sub>每一路检索 i</sub> <span class="frac"><span>1</span><span>k + rank<sub>i</sub>(d)</span></span>　<span style="font-family:inherit;font-size:13px;color:#666">k 通常取 60；在某一路里没出现，就不加这一项</span></div>
+  <div class="cols" style="grid-template-columns:1.55fr 1fr">
+    <table class="tb3">
+      <thead><tr><th>文档片段</th><th class="c">BM25</th><th class="c">向量</th><th>RRF 得分</th><th class="c">融合后</th></tr></thead>
+      <tbody>
+        <tr class="top"><td><b>A</b> 退款失败排查手册</td><td class="c">1</td><td class="c">2</td><td>1/61 + 1/62 = <b>0.0325</b></td><td class="c"><b>1</b></td></tr>
+        <tr class="top"><td><b>C</b> 错误码总表</td><td class="c">2</td><td class="c">4</td><td>1/62 + 1/64 = <b>0.0318</b></td><td class="c"><b>2</b></td></tr>
+        <tr class="top"><td><b>D</b> 退款流程说明</td><td class="c">4</td><td class="c">3</td><td>1/64 + 1/63 = <b>0.0315</b></td><td class="c"><b>3</b></td></tr>
+        <tr><td><b>B</b> 退钱不成功怎么办</td><td class="c muted">—</td><td class="c">1</td><td>1/61 = 0.0164</td><td class="c">4</td></tr>
+        <tr><td><b>E</b> E1024 报警历史工单</td><td class="c">3</td><td class="c muted">—</td><td>1/63 = 0.0159</td><td class="c">5</td></tr>
+      </tbody>
+    </table>
+    <div class="side">
+      <div class="card"><h3>为什么只看排名</h3>不同检索器的分数尺度不同，直接相加会被某一路主导；<b>排名天然可比</b>，也不用调权重</div>
+      <div class="card"><h3>k 的作用</h3>让名次差距的影响更平缓，避免第 1 名一家独大；60 是常用默认值</div>
+    </div>
+  </div>
+  <div class="quote"><b>两路都排得靠前的文档胜出</b>（A、C、D）；只在一路出现的（B、E）也会保留，交给下一步重排再判断。</div>
+</div>
+</section>
+
+<!-- R6 rerank -->
+<section class="slide" data-notes="最后一步重排。为什么召回之后还要再排一次？因为召回用的模型为了快，牺牲了准确度。向量检索用的是双塔模型，也叫 Bi-encoder：问题和文档分别编码成向量，文档向量离线就算好了，查询时只要算一下夹角，非常快，适合从十万条里挑。但问题和文档在编码时“互相看不见”，理解得比较粗。重排用的是 Cross-encoder：把问题和一段文档拼在一起，送进模型一起读，直接输出一个相关度分数。它能看到两边的每个词怎么对应，准确得多，但每对都要现算，很慢，所以只能用在召回后的几十条上。看例子：RRF 之后 B 只排第 4，重排模型读懂了“退钱不成功”就是“退款失败”，打了 0.81，提到第 2；C 错误码总表只是列出了 E1024，并没讲怎么处理，被压到后面。最后取 Top 3：A、B、E 放进 Prompt。总结一句：召回求全，重排求准；放进 Prompt 的资料越精，回答越准，token 也越省。">
+<header class="hd"><span class="sec">RAG</span><span class="sep"></span><span class="ttl">重排：用更准的模型再排一次</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span class="on">RAG</span><span>Agent</span><span>总结</span></span></header>
+<p class="lead">召回用<em>快</em>的模型从十万里挑几十个，重排用<em>准</em>的模型从几十个里挑几个</p>
+<div class="body">
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <div class="box">
+      <div style="flex:none;height:178px">
+      <svg class="dg" viewBox="0 0 420 180">
+        <defs><marker id="ar6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#777"></path></marker></defs>
+        <text x="100" y="16" class="b" style="fill:#26357F">召回：Bi-encoder（双塔）</text>
+        <rect x="8" y="30" width="64" height="30" rx="4" class="bx"></rect><text x="40" y="50" class="s">问题</text>
+        <rect x="8" y="86" width="64" height="30" rx="4" class="bx"></rect><text x="40" y="106" class="s">文档</text>
+        <line x1="72" y1="45" x2="92" y2="45" class="ln" marker-end="url(#ar6)"></line><line x1="72" y1="101" x2="92" y2="101" class="ln" marker-end="url(#ar6)"></line>
+        <rect x="96" y="30" width="58" height="30" rx="4" class="bx n"></rect><text x="125" y="50" class="s" style="fill:#26357F">编码器</text>
+        <rect x="96" y="86" width="58" height="30" rx="4" class="bx n"></rect><text x="125" y="106" class="s" style="fill:#26357F">编码器</text>
+        <line x1="154" y1="45" x2="174" y2="66" class="ln" marker-end="url(#ar6)"></line><line x1="154" y1="101" x2="174" y2="80" class="ln" marker-end="url(#ar6)"></line>
+        <rect x="178" y="58" width="22" height="30" rx="3" class="bx"></rect><text x="189" y="78" class="s">cos</text>
+        <text x="100" y="140" class="s">分开编码，文档向量离线算好</text>
+        <text x="100" y="157" class="s b" style="fill:#26357F">快，但“互相看不见”，较粗</text>
+        <line x1="212" y1="10" x2="212" y2="170" stroke="#e3e3e3" stroke-dasharray="4 4"></line>
+        <text x="318" y="16" class="b" style="fill:#C93A1C">重排：Cross-encoder</text>
+        <rect x="226" y="50" width="96" height="46" rx="4" class="bx"></rect><text x="274" y="70" class="s">[ 问题 ＋ 文档 ]</text><text x="274" y="86" class="s">拼在一起</text>
+        <line x1="322" y1="73" x2="338" y2="73" class="ln" marker-end="url(#ar6)"></line>
+        <rect x="342" y="56" width="70" height="34" rx="4" class="bx a"></rect><text x="377" y="72" class="s" style="fill:#C93A1C">模型一起读</text><text x="377" y="85" class="s b" style="fill:#C93A1C">→ 0.95</text>
+        <text x="318" y="140" class="s">每对都要现算，逐词对照</text>
+        <text x="318" y="157" class="s b" style="fill:#C93A1C">准，但慢，只能用于几十条</text>
+      </svg>
+      </div>
+      <table class="tb2">
+        <thead><tr><th style="width:70px"></th><th>Bi-encoder（召回）</th><th>Cross-encoder（重排）</th></tr></thead>
+        <tbody>
+          <tr><td class="k">速度</td><td>毫秒级，适合海量</td><td>慢，适合几十条</td></tr>
+          <tr><td class="k">准确度</td><td>较粗</td><td>更准</td></tr>
+          <tr><td class="k">用在哪</td><td>从十万条里召回几十条</td><td>对这几十条精排</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box">
+      <p class="subh">例子：对 RRF 的 Top 5 重新打分</p>
+      <div class="bars rr">
+        <div class="br"><span>A</span><span class="tr"><i style="width:95%"></i></span><span class="v">0.95</span></div>
+        <div class="br"><span>B</span><span class="tr"><i style="width:81%"></i></span><span class="v">0.81 ↑</span></div>
+        <div class="br"><span>E</span><span class="tr"><i style="width:66%"></i></span><span class="v">0.66 ↑</span></div>
+        <div class="br off"><span>C</span><span class="tr"><i style="width:42%"></i></span><span class="v">0.42 ↓</span></div>
+        <div class="br off"><span>D</span><span class="tr"><i style="width:37%"></i></span><span class="v">0.37 ↓</span></div>
+      </div>
+      <div class="stp"><b>B</b> 在 RRF 只排第 4：重排模型读懂“退钱不成功”就是“退款失败”，提到第 2</div>
+      <div class="stp"><b>C</b> 错误码总表只列出了 E1024，没讲怎么处理，被压到后面</div>
+      <div class="card hl" style="margin-top:auto">取 Top 3：<b>A、B、E</b> 和问题一起放进 Prompt，交给 LLM 生成回答</div>
+    </div>
+  </div>
+  <div class="quote"><b>召回求全，重排求准</b>：放进 Prompt 的资料越精，回答越准，token 也越省。<span class="muted small">（BM25、向量、RRF、重排几页为补充讲解内容，例子与数字为示意）</span></div>
+</div>
+</section>
+
+<!-- 12 Agent parts -->
+<section class="slide" data-notes="Agent 由什么组成？可以想象公司招了一个实习生，也就是数字员工。它由五部分组成。Prompt 是岗位说明书：写清职责、限制和风格。LLM 是大脑，负责理解和决策。工具让它从“聊天”变成“干活”，代替你操作电脑，背后是各个软件的权限：日历、邮箱、文档、搜索、代码执行。记忆让它记住对话上下文和过往经验。外部知识就是公司文档，通常通过上一页的 RAG 接进来。所以 Agent 可以写成一个公式：目标与规则，加 LLM，加工具，加记忆，加外部知识。注意权限：给实习生多大权限，决定了它能办多大的事，也决定了出错时影响多大。">
+<header class="hd"><span class="sec">Agent</span><span class="sep"></span><span class="ttl">Agent 的构成：招一个“数字员工”</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span>RAG</span><span class="on">Agent</span><span>总结</span></span></header>
+<div class="formula" style="margin-top:10px">Agent = <span>目标与规则（Prompt）</span> ＋ <span>LLM</span> ＋ <span>工具</span> ＋ <span>记忆</span> ＋ <span>外部知识</span></div>
+<div class="body" style="margin-top:8px">
+  <div class="ag">
+    <div class="dgbox">
+      <svg class="dg big" viewBox="0 0 520 330">
+        <defs><marker id="a12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#777"></path></marker>
+        <marker id="a12s" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8,0 L0,4 L8,8 z" fill="#777"></path></marker></defs>
+        <rect x="6" y="6" width="508" height="318" rx="6" class="bx z"></rect>
+        <text x="22" y="28" class="l b" style="fill:#888">Agent</text>
+        <rect x="140" y="18" width="240" height="66" rx="5" class="bx s"></rect>
+        <text x="260" y="40" class="b" style="fill:#8A5A00">Prompt · 岗位说明书</text>
+        <text x="260" y="58" class="s">职责 · 限制 · 风格</text>
+        <text x="260" y="74" class="s">“你是会议助理，只能发给参会人”</text>
+        <rect x="200" y="135" width="120" height="62" rx="6" class="bx a" style="stroke-width:2"></rect>
+        <text x="260" y="162" class="b" style="fill:#C93A1C;font-size:16px">LLM</text>
+        <text x="260" y="182" class="s">大脑：理解与决策</text>
+        <rect x="14" y="128" width="136" height="76" rx="5" class="bx g"></rect>
+        <text x="82" y="152" class="b" style="fill:#14532D">Memory · 记忆</text>
+        <text x="82" y="170" class="s">对话上下文</text>
+        <text x="82" y="186" class="s">过往经验与偏好</text>
+        <rect x="366" y="116" width="146" height="100" rx="5" class="bx n"></rect>
+        <text x="439" y="140" class="b" style="fill:#26357F">Tools · 工具</text>
+        <text x="439" y="158" class="s">从“聊天”到“干活”</text>
+        <text x="439" y="174" class="s">代替你操作电脑</text>
+        <text x="439" y="190" class="s">日历 · 邮箱 · 文档 · 搜索</text>
+        <text x="439" y="206" class="s">背后是各软件的权限</text>
+        <rect x="135" y="246" width="250" height="66" rx="5" class="bx" style="stroke:#2F5BD0;fill:#F5F7FD"></rect>
+        <text x="260" y="268" class="b" style="fill:#1D3FA8">External knowledge · 外部知识</text>
+        <text x="260" y="286" class="s">公司文档、知识库</text>
+        <text x="260" y="302" class="s">通常经由 RAG 接入</text>
+        <line x1="260" y1="88" x2="260" y2="130" class="ln" marker-end="url(#a12)" marker-start="url(#a12s)"></line>
+        <line x1="260" y1="201" x2="260" y2="241" class="ln" marker-end="url(#a12)" marker-start="url(#a12s)"></line>
+        <line x1="154" y1="166" x2="195" y2="166" class="ln" marker-end="url(#a12)" marker-start="url(#a12s)"></line>
+        <line x1="324" y1="166" x2="361" y2="166" class="ln" marker-end="url(#a12)" marker-start="url(#a12s)"></line>
+      </svg>
+    </div>
+    <div class="side">
+      <p class="subh">类比：公司招了一个实习生</p>
+      <table>
+        <thead><tr><th style="width:96px">实习生</th><th>Agent</th></tr></thead>
+        <tbody>
+          <tr><td class="k">岗位说明书</td><td>Prompt：目标、规则、边界、语气</td></tr>
+          <tr><td class="k">脑子</td><td>LLM：理解任务、决定下一步</td></tr>
+          <tr><td class="k">电脑与账号</td><td>工具：能调用哪些软件，权限多大</td></tr>
+          <tr><td class="k">笔记本</td><td>记忆：记住上下文和过往经验</td></tr>
+          <tr><td class="k">公司资料库</td><td>外部知识：文档、知识库（RAG）</td></tr>
+        </tbody>
+      </table>
+      <div class="quote" style="margin-top:auto">给多大权限，就能办多大的事；<b>出错时的影响也一样大</b>。权限和约束要在 Prompt 之外由程序兜住。</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 13 Agent loop -->
+<section class="slide" data-notes="Agent 怎么工作？核心是一个循环：理解目标，规划下一步，调用工具，观察结果，检查是否完成；没完成就回到规划，继续。这套模式有个名字叫 ReAct，就是 Reasoning 加 Acting，推理加行动，本质是“思考、行动、检查”。右边是例子：帮我做竞品分析。它先搜索资料，整理数据，做图，然后检查结果，发现数据不全就回去再搜，满意了才输出。这里的关键动作是“检查”：它会自己检查自己的结果。这也是和 Workflow 的本质区别：Workflow 按固定步骤走完就结束，Agent 根据当前结果决定下一步。但要记住，能自己决定，就也可能决定错，所以完成目标的同时要守约束、能验证。">
+<header class="hd"><span class="sec">Agent</span><span class="sep"></span><span class="ttl">Agent Loop：思考 → 行动 → 检查，直到完成</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span>RAG</span><span class="on">Agent</span><span>总结</span></span></header>
+<p class="lead">ReAct = <em>Reasoning（推理）＋ Acting（行动）</em>：每一步都根据上一步的结果决定</p>
+<div class="body">
+  <div class="two" style="grid-template-columns:1fr 1fr">
+    <div class="dgbox">
+      <svg class="dg" viewBox="0 0 440 300">
+        <defs><marker id="a13" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#777"></path></marker>
+        <marker id="a13r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#EE4D2D"></path></marker></defs>
+        <rect x="8" y="14" width="100" height="44" rx="5" class="bx"></rect>
+        <text x="58" y="34" class="b">理解目标</text><text x="58" y="50" class="s">目标与约束</text>
+        <rect x="165" y="14" width="120" height="44" rx="5" class="bx s"></rect>
+        <text x="225" y="34" class="b" style="fill:#8A5A00">规划下一步</text><text x="225" y="50" class="s">思考 Reasoning</text>
+        <rect x="312" y="122" width="120" height="44" rx="5" class="bx n"></rect>
+        <text x="372" y="142" class="b" style="fill:#26357F">调用工具</text><text x="372" y="158" class="s">行动 Acting</text>
+        <rect x="165" y="230" width="120" height="44" rx="5" class="bx g"></rect>
+        <text x="225" y="250" class="b" style="fill:#14532D">观察结果</text><text x="225" y="266" class="s">工具返回了什么</text>
+        <rect x="18" y="122" width="124" height="44" rx="5" class="bx a"></rect>
+        <text x="80" y="142" class="b" style="fill:#C93A1C">检查是否完成</text><text x="80" y="158" class="s">检查 Check</text>
+        <line x1="112" y1="36" x2="160" y2="36" class="ln" marker-end="url(#a13)"></line>
+        <path d="M285,40 Q360,50 370,117" class="ln" marker-end="url(#a13)"></path>
+        <path d="M372,170 Q365,245 290,252" class="ln" marker-end="url(#a13)"></path>
+        <path d="M160,252 Q85,245 80,171" class="ln" marker-end="url(#a13)"></path>
+        <path d="M95,118 Q120,70 172,60" class="ln r" marker-end="url(#a13r)"></path>
+        <text x="146" y="96" class="s" style="fill:#EE4D2D">未完成</text>
+        <line x1="40" y1="170" x2="40" y2="232" class="ln r" marker-end="url(#a13r)"></line>
+        <rect x="8" y="236" width="70" height="36" rx="5" class="bx a"></rect>
+        <text x="43" y="259" class="b" style="fill:#C93A1C">输出</text>
+        <text x="60" y="206" class="s l" style="fill:#EE4D2D">完成</text>
+        <text x="228" y="140" class="b" style="font-size:15px;fill:#26357F">Agent Loop</text>
+        <text x="228" y="160" class="s">思考 → 行动 → 检查</text>
+      </svg>
+    </div>
+    <div class="side">
+      <p class="subh">例子：“帮我做竞品分析”</p>
+      <div class="fl" style="height:44px">
+        <div class="fb n">搜索资料</div><i>→</i><div class="fb n">整理数据</div><i>→</i><div class="fb n">做图</div><i>→</i><div class="fb a">检查结果</div><i>→</i><div class="fb d">输出</div>
+      </div>
+      <div class="card" style="font-size:12px">检查时发现某个竞品数据缺失 → <b class="acc">回到“搜索资料”补查</b> → 再整理、再检查，满意后才输出。<br><span class="muted">关键动作是“检查”：它会自己检查自己的结果。</span></div>
+      <table>
+        <thead><tr><th style="width:84px"></th><th>Workflow</th><th>Agent</th></tr></thead>
+        <tbody>
+          <tr><td class="k">执行方式</td><td>按固定步骤走完</td><td>根据当前结果决定后续行动</td></tr>
+          <tr><td class="k">结果不对</td><td>流程结束，交给人</td><td>自己发现，换路继续</td></tr>
+          <tr><td class="k">可预测性</td><td>高</td><td>较低，需要评测与监控</td></tr>
+        </tbody>
+      </table>
+      <div class="quote" style="margin-top:auto">能自己决定，就也可能决定错：<b>完成目标的同时，要遵守约束、能验证结果。</b></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 17 corrections -->
+<section class="slide" data-notes="这一页把整理过程中发现的几处容易说过头的话集中修正一下，讲的时候尽量用右边的版本。预训练不是只会续写，而是以续写为目标；强化学习不是唯一提升能力的地方；44TB 这类数字要先确认出处再用；Agent 的自主要和可靠性一起讲；AlphaGo 不是单靠 RL；温度 0 到 2 只是示意；迷宫翻墙叫奖励投机，不叫对抗样本；模型数字母出错的例子适合互动，不要泛化。">
+<header class="hd"><span class="sec">总结</span><span class="sep"></span><span class="ttl">几处常见说法的更准确版本</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span>RAG</span><span>Agent</span><span class="on">总结</span></span></header>
+<p class="lead">讲解时<em>容易说过头</em>的地方，建议统一用右边的说法</p>
+<div class="body cor">
+  <table>
+    <thead><tr><th style="width:34%">容易说过头</th><th>更准确的说法</th></tr></thead>
+    <tbody>
+      <tr><td class="strike">预训练只会接着往下写</td><td>预训练以预测下一个 token 为目标，因此学会续写；<b>指令跟随能力通常还要经过后续训练</b></td></tr>
+      <tr><td class="strike">强化学习才是真正提升能力的地方</td><td>RL 能针对奖励目标继续优化表现，但<b>能力提升也来自预训练和 SFT</b></td></tr>
+      <tr><td class="strike">用了 44TB 的精华文章</td><td>确认<b>数据来源、统计单位和具体模型</b>后再使用</td></tr>
+      <tr><td class="strike">Agent 能自主完成任务</td><td>能完成目标，也要<b>遵守约束，并能验证结果</b></td></tr>
+      <tr><td class="strike">AlphaGo 靠强化学习超越人类</td><td>AlphaGo 结合了<b>人类棋谱监督学习与自我对弈强化学习</b>（以及树搜索）</td></tr>
+      <tr><td class="strike">温度的范围是 0–2</td><td>0–2 只是<b>常见示意范围</b>，不同模型和接口不同；温度不让模型更正确</td></tr>
+      <tr><td class="strike">迷宫翻墙是“对抗样本”</td><td>应称为<b>奖励投机 / 目标规格不完整</b></td></tr>
+      <tr><td class="strike">模型连字母都数不清</td><td>源于 token 切分，<b>适合作为课堂互动</b>，不宜泛化成模型总会犯的错误</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<!-- 18 summary -->
+<section class="slide" data-notes="最后回到开头那句话：LLM 根据上下文预测下一个 token；RAG 为它补充可检索的外部知识；Agent 再调用工具、观察结果、继续行动，直到完成目标。三层分别解决生成、知识和执行，每一层都有要注意的地方：LLM 会编、会算错，需要验证；RAG 卡在检索、忠实和引用三关；Agent 要守约束、能恢复、控成本。贯穿始终的一条线是奖励：训练时奖励决定模型往哪里优化，做 Agent 时评测标准决定它往哪里走，奖励写不准，它就会钻空子。谢谢大家。">
+<header class="hd"><span class="sec">总结</span><span class="sep"></span><span class="ttl">回到主线：生成、知识、执行</span><span class="sn"><span>引子</span><span>训练</span><span>生成</span><span>RAG</span><span>Agent</span><span class="on">总结</span></span></header>
+<div class="mainline" style="margin-top:10px;font-size:14.5px;padding:7px 14px;line-height:1.6">LLM 根据上下文<span>预测下一个 token</span>；RAG 为它<span>补充可检索的外部知识</span>；Agent 再<span>调用工具、观察结果、继续行动</span>，直到完成目标。</div>
+<div class="body" style="margin-top:10px">
+  <table class="sum">
+    <thead><tr><th style="width:78px">层</th><th style="width:78px">解决什么</th><th>关键机制</th><th style="width:270px">要注意</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--accent)">LLM</td><td>生成</td><td>预训练 → SFT → 强化学习；按概率采样</td><td>会编、会算错：输出需要验证</td></tr>
+      <tr><td style="color:var(--blue)">RAG</td><td>知识</td><td>BM25 ＋ 向量双路召回 → RRF 融合 → 重排 → 交给 LLM</td><td>检索准不准、是否忠于资料、引用可不可靠</td></tr>
+      <tr><td style="color:var(--navy)">Agent</td><td>执行</td><td>五个组成部分；思考 → 行动 → 检查循环</td><td>遵守约束、失败能恢复、耗时与成本可控</td></tr>
+      <tr><td style="color:var(--green)">贯穿始终</td><td>优化方向</td><td>训练看奖励，Agent 看评测标准</td><td>奖励写不准，它就会钻空子</td></tr>
+    </tbody>
+  </table>
+  <div class="row c3" style="margin-top:4px">
+    <div class="card gr"><b>回到开头的例子</b><br><b>LLM</b> 写摘要，<b>RAG</b> 找记录，<b>Agent</b> 连日历、发邮件，不明时停下来问人</div>
+    <div class="card gr"><b>评价一个 Agent</b><br>任务完成率 · 遵守约束 · 工具调用正确 · 失败后能恢复 · 耗时与成本</div>
+    <div class="card gr"><b>一句提醒</b><br>采样参数只控制随机程度；让回答更准，要靠<b>更好的模型、资料和验证</b></div>
+  </div>
+  <div class="end" style="margin-top:auto;padding-bottom:2px">谢谢 · Q&amp;A</div>
+</div>
+</section>
+
+</div>
+<div class="ft">Internal Sharing · LLM、RAG 与 Agent 原理入门 · v1 草稿</div><div class="pg" id="pg">1</div>
+</div>
+<div class="notes" id="notes">开场：今天讲三个经常一起出现的词：LLM、RAG 和 Agent。它们不是三个互相替代的东西，而是一层套一层：LLM 负责根据上下文生成；RAG 让它在生成前先查资料；Agent 让它能调用工具、看结果、继续做，直到把一件事办完。我们会用同一个例子贯穿全程，最后再讲一点强化学习和奖励设计，解释模型为什么会越训越强，又为什么会钻空子。</div>
+<div class="nav">
+  <span><button id="prev" aria-label="上一页">←</button> <button id="next" aria-label="下一页">→</button></span>
+  <span id="count">1 / 25</span>
+  <span><button id="nbtn">讲稿 N</button> <button id="fbtn">全屏 F</button></span>
+</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var bar=document.getElementById('bar'),count=document.getElementById('count'),notes=document.getElementById('notes');
+  var pg=document.getElementById('pg'),stage=document.getElementById('stage');
+  var i=0;
+  function fit(){stage.style.setProperty('--k',Math.min(innerWidth/960,innerHeight/540));}
+  window.addEventListener('resize',fit);fit();
+  function clamp(n){return Math.max(0,Math.min(slides.length-1,n));}
+  function show(n){
+    i=clamp(n);
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i);});
+    slides[i].scrollTop=0;
+    stage.classList.toggle('on-cover',i===0);
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    count.textContent=(i+1)+' / '+slides.length;
+    pg.textContent=(i+1);
+    notes.textContent=slides[i].getAttribute('data-notes')||'';
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+  }
+  function toggleNotes(){notes.classList.toggle('show');}
+  function fullscreen(){
+    try{
+      if(document.fullscreenElement){document.exitFullscreen();}
+      else{document.documentElement.requestFullscreen();}
+    }catch(e){}
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1);}
+    else if(k==='Home'){show(0);}
+    else if(k==='End'){show(slides.length-1);}
+    else if(k==='n'||k==='N'){toggleNotes();}
+    else if(k==='f'||k==='F'){fullscreen();}
+  });
+  document.getElementById('prev').onclick=function(){show(i-1);};
+  document.getElementById('next').onclick=function(){show(i+1);};
+  document.getElementById('nbtn').onclick=toggleNotes;
+  document.getElementById('fbtn').onclick=fullscreen;
+  var x0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null)return;
+    var dx=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(dx)>60){show(i+(dx<0?1:-1));}
+  },{passive:true});
+  var h=parseInt((location.hash||'').slice(1),10);
+  show(isNaN(h)?0:h-1);
+})();
+</script>
+
+
+</body></html>
