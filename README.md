@@ -1,6 +1,6 @@
 # Wei.zhong 技术分享资料
 
-本仓库收录四份 Wei.zhong 技术分享材料。
+本仓库收录五份 Wei.zhong 技术分享材料。
 
 ## 分享主题
 
@@ -27,3 +27,9 @@
 [在浏览器中查看 LLM、RAG 与 Agent 原理入门](https://tangyouyou.github.io/share/LLM%E3%80%81RAG%20%E4%B8%8E%20Agent%20%E5%8E%9F%E7%90%86%E5%85%A5%E9%97%A8.html#1)
 
 用统一示例讲解 LLM、RAG、Workflow 与 Agent 的分工，涵盖 LLM 训练与生成、RAG 检索与重排、Agent 工具调用循环，以及强化学习和奖励设计。
+
+### 5. DoD 值班机器人的 Agent Harness
+
+[在浏览器中查看 DoD 值班机器人的 Agent Harness](https://tangyouyou.github.io/share/dod-agent-harness.html#1)
+
+从一次 UAT 错库调查出发，讲解值班机器人怎样选择取证工具、管理会话上下文、交付调查结果，以及怎样用执行记录评估改动。
