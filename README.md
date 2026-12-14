@@ -1,6 +1,10 @@
 # Wei.zhong 技术分享资料
 
-本仓库收录五份 Wei.zhong 技术分享材料。
+[打开钟威的技术作品集](https://tangyouyou.github.io/share/)
+
+四个主题收录五份分享。点击灯塔可阅读 DoD 的 Agent Harness 设计，旁边的架构入口展示一次值班调查的完整流程。其他三座岛分别介绍 Checkout 大促保障、MySQL 存储优化和 LLM 与 Agent 原理。
+
+本地可直接在浏览器打开 `index.html`。不支持 WebGL 的设备也能通过静态地图和文字目录访问全部分享。3D 场景使用本地 [Three.js](assets/three.LICENSE.txt)。
 
 ## 分享主题
 
