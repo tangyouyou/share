@@ -10,27 +10,27 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:description" content="钟威的技术作品集。11 年后端研发，在 Shopee 带过 6 人研发团队，负责跨境物流下单与调度，独立设计并开发了值班 Agent DoD。">
   <meta property="og:url" content="https://tangyouyou.github.io/share/">
-  <meta property="og:image" content="https://tangyouyou.github.io/share/assets/preview.jpg?v=3">
+  <meta property="og:image" content="https://tangyouyou.github.io/share/assets/preview.jpg?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="钟威的项目海岛，探索 DoD、11 国大促、存储治理与团队培养">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#faf6ed">
   <link rel="icon" href="assets/beacon.svg">
-  <link rel="stylesheet" href="assets/site.css?v=3">
-  <script src="assets/portfolio.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=4">
+  <script src="assets/portfolio.js?v=4" defer></script>
   <script src="assets/three.min.js" defer></script>
   <script src="assets/sea.js?v=3" defer></script>
 </head>
 <body>
-  <a class="skip" href="#talks">跳至分享目录</a>
+  <a class="skip" href="#slides">跳至项目 PPT</a>
   <main>
     <section id="top" class="hero" aria-label="钟威的项目与经历">
       <div class="hero-stage">
         <header class="wrap">
           <a class="brand" href="#top"><img src="assets/beacon.svg" alt="" width="36" height="40">钟威 <span>WEI ZHONG</span></a>
           <nav aria-label="主导航">
-            <a href="#about">关于我</a><a href="#work">项目复盘</a><a href="#talks">技术分享</a>
+            <a href="#slides">项目 PPT</a><a href="#work">项目复盘</a><a href="#talks">全部分享</a><a href="#about">关于我</a>
             <a class="git" href="https://github.com/tangyouyou/share" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看分享仓库">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2 1.9-.5 4-.5 5.9 0C17.2 4.9 18.2 5.2 18.2 5.2c.6 1.6.3 2.8.1 3.1.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg><span>GitHub</span>
             </a>
@@ -120,6 +120,70 @@
           <p>在我主良缘，我起初独立开发网站和 App，随后用两年时间组建了十余人的技术团队。</p>
         </div>
         <div class="hint"><span>点击岛屿，了解我的经历</span><button id="motion" hidden aria-label="暂停动画" title="暂停动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/><path d="M7 4 20 12 7 20z"/></svg></button></div>
+      </div>
+    </section>
+
+    <section id="slides" class="inner" aria-label="项目 PPT">
+      <div class="shelf">
+        <div class="section-heading"><div class="overline">Selected talks</div><h2>三份项目分享</h2></div>
+        <div class="decks">
+          <article class="deck" data-deck="dod">
+            <h3>
+              <a class="cover" href="dod-agent-harness.html#1">
+                <small>Agent Harness</small><strong>DoD<br>值班 Agent</strong><span>48 页</span>
+              </a>
+            </h3>
+            <p>独立研发 · 单月服务 537 人</p>
+            <strong>下一步查什么，谁来决定？</strong>
+            <div class="deck-links">
+              <a class="peek" hidden>预览 2 页</a>
+              <a class="full" href="dod-agent-harness.html#1" aria-label="查看 DoD Agent Harness 完整演示">完整演示 ↗</a>
+            </div>
+          </article>
+          <article class="deck" data-deck="checkout">
+            <h3>
+              <a class="cover" href="checkout-stability.html">
+                <small>Checkout</small><strong>11 国大促<br>稳定性保障</strong><span>30 页</span>
+              </a>
+            </h3>
+            <p>连续 4 年负责 · 减少 1.8 万核</p>
+            <strong>哪些大促要提前八周准备？</strong>
+            <div class="deck-links">
+              <a class="peek" hidden>预览 2 页</a>
+              <a class="full" href="checkout-stability.html" aria-label="查看 Checkout 大促保障完整演示">完整演示 ↗</a>
+            </div>
+          </article>
+          <article class="deck" data-deck="mysql">
+            <h3>
+              <a class="cover" href="mysql-storage.html">
+                <small>Storage</small><strong>MySQL<br>存储治理</strong><span>40 页</span>
+              </a>
+            </h3>
+            <p>跨团队统筹 · 百余人参与</p>
+            <strong>归档后，磁盘空间释放了吗？</strong>
+            <div class="deck-links">
+              <a class="peek" hidden>预览 2 页</a>
+              <a class="full" href="mysql-storage.html" aria-label="查看 MySQL 存储优化完整演示">完整演示 ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="reader" hidden>
+        <div class="reader-tools">
+          <a href="#slides">← 返回三份分享</a>
+          <a class="full">看完整演示 ↗</a>
+        </div>
+        <h2 tabindex="-1"></h2>
+        <div class="page-picker" role="group" aria-label="重点页选读">
+          <a></a><a></a>
+          <a class="zoom" target="_blank" rel="noopener" aria-label="在新标签页查看高清原页">查看大图 ↗</a>
+        </div>
+        <figure aria-live="polite">
+          <a class="zoom" target="_blank" rel="noopener" aria-label="在新标签页查看高清原页">
+            <img alt="" width="1920" height="1080">
+          </a>
+          <figcaption></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -214,7 +278,7 @@
     </section>
     <section id="talks" aria-labelledby="list-title">
       <div class="inner section">
-        <div class="section-heading"><div class="overline">Talks &amp; Notes</div><h2 id="list-title">技术分享</h2></div>
+        <div class="section-heading"><div class="overline">Talks &amp; Notes</div><h2 id="list-title">全部技术分享</h2></div>
         <a class="talk" href="dod-agent-harness.html#1"><span class="num">01</span><strong>DoD 值班机器人的 Agent Harness</strong><span>为什么预读资料反而增加了工具回合？</span><small>HTML</small></a>
         <a class="talk" href="Supply%20Chain%20Dod%20bot%20%E6%9E%B6%E6%9E%84.html#1"><span class="num">02</span><strong>DoD 值班机器人架构</strong><span>一条调查请求怎样回到发起它的群里？</span><small>HTML</small></a>
         <a class="talk" href="checkout-stability.html"><span class="num">03</span><strong>Checkout 大促稳定性保障</strong><span>如何为大促高峰预留容量？</span><small>PPTX</small></a>

@@ -4,6 +4,14 @@
 
 首页的四座岛分别介绍我独立开发 [DoD 值班 Agent](https://tangyouyou.github.io/share/#island-dod)、负责 [11 国大促保障](https://tangyouyou.github.io/share/#island-checkout)、统筹 [MySQL 存储治理](https://tangyouyou.github.io/share/#island-mysql) 和[带团队](https://tangyouyou.github.io/share/#island-team)的经历。点击岛屿可以先看项目中的关键决策，再读[完整复盘](https://tangyouyou.github.io/share/#work)或浏览[五份技术分享](https://tangyouyou.github.io/share/#talks)。
 
+[三份项目分享](https://tangyouyou.github.io/share/#slides)位于海岛和项目复盘之间。每份选取两页，可以直接预览、打开高清原页，或阅读完整演示。
+
+| 项目 | 第一页选读 | 第二页选读 |
+| --- | --- | --- |
+| DoD 值班 Agent | [三代架构 · 09](https://tangyouyou.github.io/share/#slides-dod-9) | [预读实验 · 39](https://tangyouyou.github.io/share/#slides-dod-39) |
+| Checkout 大促保障 | [大促分级 · 13](https://tangyouyou.github.io/share/#slides-checkout-13) | [压测案例 · 21](https://tangyouyou.github.io/share/#slides-checkout-21) |
+| MySQL 存储治理 | [成本拆解 · 17](https://tangyouyou.github.io/share/#slides-mysql-17) | [空间回收 · 22](https://tangyouyou.github.io/share/#slides-mysql-22) |
+
 本地可直接在浏览器打开 `index.html`。3D 场景使用本地 [Three.js](assets/three.LICENSE.txt)。不支持 WebGL 的设备会显示静态地图，仍可打开项目和分享。首页与 Harness 演示文稿共用[一分钟短片《熵减》](assets/dod-entropy-60s.mp4)，点击播放时才加载视频。
 
 ## 分享主题
