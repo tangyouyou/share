@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0490)https://de.shopee.io/data/storage/de-agent-task/65cd3cef8acd42218e249668be5ae149.html?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=50046105%2F20261215%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261215T070141Z&X-Amz-Expires=600&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3Ddod_agent_harness_v13.html&response-content-type=text%2Fhtml%3B%20charset%3Dutf-8&x-id=GetObject&X-Amz-Signature=64229c32a51f1d82d7b0aa51ff294b147195ae1a62849f98c2db825a68090dcd#1 -->
 <html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -177,6 +176,22 @@ table.hard .x{font-size:12px;color:#777}
 .bud{display:flex;flex-direction:column;gap:6px}.bud .r{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:8px;font-size:12px;color:#777;font-weight:700}.bud .stack{height:30px}.bud .stack>div b{font-size:13px}
 .bars.ev{gap:8px}.bars.ev .r{grid-template-columns:72px 1fr 92px;font-size:12px;gap:6px}.bars.ev .r .bb{height:14px}
 @media print{body{overflow:visible;background:#fff}.stage{position:relative;transform:none;left:0;top:0;box-shadow:none}.slide{display:flex!important;position:relative;page-break-after:always;height:540px}.nav,.notes,.bar{display:none}}
+/* 《熵减》开场片 */
+.cover #play-opening{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:34px auto 0;padding:0 18px 0 16px;height:44px;color:var(--accent);background:#fff;border:1.4px solid var(--accent);border-radius:5px;cursor:pointer;line-height:1.2;font-family:inherit;font-size:15px;font-weight:600;transition:background .16s,color .16s}
+.cover #play-opening svg{display:block;width:18px;height:18px;fill:currentColor}
+.cover #play-opening time{font:500 12px Menlo,Consolas,monospace;border-left:1px solid currentColor;padding-left:13px;opacity:.83}
+.cover #play-opening:hover,.cover #play-opening:focus-visible{background:var(--accent);color:#fff}
+#opening-film[hidden]{display:none}
+#opening-film{position:fixed;inset:0;display:grid;place-items:center;background:#000;z-index:20;isolation:isolate;color:#fff}
+body.film-open :is(.nav,.bar,.notes){visibility:hidden}
+#opening-video{display:block;width:100%;height:100%;min-width:0;min-height:0;position:absolute;inset:0;object-fit:contain;background:#000}
+#opening-tools{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:2;display:flex;gap:8px;transition:opacity .2s ease}
+#opening-tools button{font:500 14px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;border-radius:6px;border:1px solid #ffffff52;padding:9px 15px;background:#111820d6;color:white}
+#opening-tools button:hover,#opening-tools button:focus-visible{background:#c44229}
+#opening-film.quiet #opening-tools:not(:hover):not(:focus-within){opacity:0;pointer-events:none}
+#opening-film.quiet{cursor:none}
+#opening-status{position:relative;z-index:1;pointer-events:none;padding:12px;text-align:center}
+@media print{#play-opening,#opening-film{display:none!important}}
 </style>
 </head>
 <body>
@@ -188,6 +203,7 @@ table.hard .x{font-size:12px;color:#777}
 <div class="cv-sub">承接写不进 OKR 的工作，为组织做「熵减」</div>
 <div class="cv-date">2026 年 12 月 · wei.zhong</div>
 <div class="cv-base">代码基线：duty-robot release@a2e5273 · intelligent-assistant release@8119e45 · mcp-server release@485c26c</div>
+<button type="button" id="play-opening" aria-label="播放开场片《熵减》，时长 60 秒" aria-haspopup="dialog" aria-controls="opening-film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3a1.2 1.2 0 0 1 1.8-1l11.6 7a1.2 1.2 0 0 1 0 2L5.8 18A1.2 1.2 0 0 1 4 17Z"/></svg><span>播放《熵减》</span><time datetime="PT1M">01:00</time></button>
 <div class="cv-bar"><i></i></div></section>
 <section class="slide" data-notes="开场先亮两句话，后面所有内容都围着它们转。
 第一句是本质：DoD 在为组织做“熵减”。值班群里一句“这单为什么卡住”、一条告警、一轮接一轮的追问，每天都在发生，但它们写不进 OKR、不进排期、也不算谁的产出。没人接，现场就越来越乱：问题没人查清，同样的问题反复问，知识散在个人脑子里。DoD 承接的就是这部分工作。量有多大：12 月 7 到 8 日两天，822 个真人会话，其中 56.7% 是要深挖现场的业务异常和告警。
@@ -808,12 +824,77 @@ release 里已经能看到一些痕迹：mcp-server 按 lane 分流，Sandbox �
   <span id="count">1 / 48</span>
   <span><button id="nbtn">讲稿 N</button> <button id="fbtn">全屏 F</button></span>
 </div>
+<div id="opening-film" role="dialog" aria-modal="true" aria-label="开场片《熵减》" tabindex="-1" hidden>
+  <video id="opening-video" src="assets/dod-entropy-60s.mp4" playsinline controls preload="none" disablepictureinpicture controlslist="nofullscreen" aria-label="DoD Agent 宣传片《熵减》，中文旁白"></video>
+  <div id="opening-tools">
+    <button id="opening-close" type="button">返回封面</button>
+    <button id="opening-skip" type="button">进入第 2 页 →</button>
+  </div>
+  <div id="opening-status" role="status"></div>
+</div>
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var bar=document.getElementById('bar'),count=document.getElementById('count'),notes=document.getElementById('notes');
   var pg=document.getElementById('pg'),stage=document.getElementById('stage');
   var i=0;
+  var playButton=document.getElementById('play-opening');
+  var film=document.getElementById('opening-film'),movie=document.getElementById('opening-video');
+  var filmStatus=document.getElementById('opening-status'),filmTimer;
+  function revealTools(){
+    clearTimeout(filmTimer);
+    film.classList.remove('quiet');
+    if(!film.hidden&&!movie.paused) filmTimer=setTimeout(function(){film.classList.add('quiet');},1800);
+  }
+  function filmError(){
+    if(!film.hidden) filmStatus.textContent='视频未能载入，请检查网络后重试，或直接进入第 2 页。';
+    revealTools();
+  }
+  function openFilm(){
+    if(!film.hidden||i!==0)return;
+    film.hidden=false;
+    stage.inert=true;
+    document.body.classList.add('film-open');
+    filmStatus.textContent='正在载入《熵减》…';
+    film.focus({preventScroll:true});
+    try {
+      if(movie.error) movie.load();
+      if(movie.readyState) movie.currentTime=0;
+      var started=movie.play();
+      if(started)started.catch(function(e){
+        if(film.hidden||e.name==='AbortError')return;
+        if(e.name==='NotAllowedError'){filmStatus.textContent='请点击播放器中的播放键';revealTools();}
+        else filmError();
+      });
+    }catch(e){filmError();}
+  }
+  function closeFilm(nextPage){
+    if(film.hidden)return;
+    movie.pause();
+    clearTimeout(filmTimer);
+    film.classList.remove('quiet');
+    film.hidden=true;
+    stage.inert=false;
+    document.body.classList.remove('film-open');
+    filmStatus.textContent='';
+    if(movie.readyState) movie.currentTime=0;
+    if(document.fullscreenElement===movie && document.exitFullscreen)document.exitFullscreen().catch(function(){});
+    if(movie.webkitDisplayingFullscreen && movie.webkitExitFullscreen)movie.webkitExitFullscreen();
+    if(nextPage)show(1);
+    else playButton.focus({preventScroll:true});
+  }
+  playButton.onclick=openFilm;
+  document.getElementById('opening-close').onclick=function(){closeFilm(false);};
+  document.getElementById('opening-skip').onclick=function(){closeFilm(true);};
+  movie.addEventListener('playing',function(){filmStatus.textContent='';revealTools();});
+  movie.addEventListener('pause',revealTools);
+  movie.addEventListener('error',filmError);
+  movie.addEventListener('ended',function(){closeFilm(true);});
+  film.addEventListener('pointermove',revealTools);
+  film.addEventListener('pointerdown',revealTools);
+  film.addEventListener('focusin',revealTools);
+  window.addEventListener('pagehide',function(){if(!film.hidden)closeFilm(false);});
+
   function fit(){stage.style.setProperty('--k',Math.min(innerWidth/960,innerHeight/540));}
   window.addEventListener('resize',fit);fit();
   function show(n){
@@ -830,6 +911,21 @@ release 里已经能看到一些痕迹：mcp-server 按 lane 分流，Sandbox �
   document.addEventListener('keydown',function(e){
     if(e.metaKey||e.ctrlKey||e.altKey)return;
     var k=e.key;
+    if(!film.hidden){
+      if(k==='Escape'||k==='Backspace'||k==='PageUp'||k==='Home'){e.preventDefault();closeFilm(false);}
+      else if(k==='PageDown'||k==='End'){e.preventDefault();closeFilm(true);}
+      else if(k==='f'||k==='F'){e.preventDefault();fullscreen();}
+      else if((k===' '||k==='Enter')&&e.target.tagName!=='BUTTON'){
+        if(e.target===movie && k==='Enter')return;
+        e.preventDefault();
+        if(!e.repeat){if(movie.paused)movie.play().catch(filmError);else movie.pause();}
+      }
+      else if((k==='ArrowRight'||k==='ArrowLeft')&&e.target!==movie){
+        e.preventDefault();closeFilm(k==='ArrowRight');
+      }
+      return;
+    }
+    if(e.target===playButton&&(k===' '||k==='Enter'))return;
     if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1);}
     else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1);}
     else if(k==='Home'){show(0);}else if(k==='End'){show(slides.length-1);}
@@ -841,8 +937,8 @@ release 里已经能看到一些痕迹：mcp-server 按 lane 分流，Sandbox �
   document.getElementById('nbtn').onclick=function(){notes.classList.toggle('show');};
   document.getElementById('fbtn').onclick=fullscreen;
   var x0=null;
-  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
-  document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60){show(i+(dx<0?1:-1));}},{passive:true});
+  document.addEventListener('touchstart',function(e){x0=film.hidden?e.touches[0].clientX:null;},{passive:true});
+  document.addEventListener('touchend',function(e){if(!film.hidden||x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60){show(i+(dx<0?1:-1));}},{passive:true});
   var h=parseInt((location.hash||'').slice(1),10);show(isNaN(h)?0:h-1);
 })();
 </script>
