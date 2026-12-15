@@ -3,152 +3,242 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>钟威 · Agent 研发与后端工程</title>
-  <meta name="description" content="钟威的技术作品集。独立设计并开发的 Shopee 供应链值班机器人 DoD，单月服务 537 名员工，处理 1.52 万轮交互。11 月与人工处理结论的一致率为 87.6%。">
-  <meta property="og:title" content="钟威 · Agent 研发与后端工程">
+  <title>钟威 · 从跨境物流到值班 Agent</title>
+  <meta name="description" content="钟威的技术作品集。11 年后端研发，在 Shopee 带过 6 人研发团队，负责跨境物流下单与调度，独立设计并开发了值班 Agent DoD。">
+  <meta property="og:title" content="钟威 · 从跨境物流到值班 Agent">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:description" content="我在 Shopee 独立设计并开发的值班机器人 DoD，单月服务 537 名员工，处理 1.52 万轮交互。11 月与人工处理结论的一致率为 87.6%。">
+  <meta property="og:description" content="钟威的技术作品集。11 年后端研发，在 Shopee 带过 6 人研发团队，负责跨境物流下单与调度，独立设计并开发了值班 Agent DoD。">
   <meta property="og:url" content="https://tangyouyou.github.io/share/">
-  <meta property="og:image" content="https://tangyouyou.github.io/share/assets/preview.jpg?v=2">
+  <meta property="og:image" content="https://tangyouyou.github.io/share/assets/preview.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="钟威的技术作品集，海岛地图连接 DoD 值班机器人、Checkout、MySQL 和 Agent 原理分享">
+  <meta property="og:image:alt" content="钟威的项目海岛，探索 DoD、11 国大促、存储治理与团队培养">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#faf6ed">
   <link rel="icon" href="assets/beacon.svg">
-  <link rel="stylesheet" href="assets/site.css">
-  <script>
-    function revealCase() {
-      const section = document.getElementById(location.hash.slice(1));
-      if (section instanceof HTMLDetailsElement) section.open = true;
-    }
-    window.addEventListener('DOMContentLoaded', revealCase);
-    window.addEventListener('hashchange', revealCase);
-  </script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/portfolio.js?v=3" defer></script>
   <script src="assets/three.min.js" defer></script>
-  <script src="assets/sea.js" defer></script>
+  <script src="assets/sea.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#talks">跳至分享目录</a>
   <main>
-    <section id="top" class="hero" aria-labelledby="intro">
-      <header class="wrap">
-        <a class="brand" href="#top"><img src="assets/beacon.svg" alt="" width="36" height="40">钟威 <span>WEI ZHONG</span></a>
-        <nav aria-label="主导航">
-          <a href="#work">项目经历</a><a href="#talks">技术分享</a><a href="#about">关于我</a>
-          <a class="git" href="https://github.com/tangyouyou/share" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看分享仓库">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2 1.9-.5 4-.5 5.9 0C17.2 4.9 18.2 5.2 18.2 5.2c.6 1.6.3 2.8.1 3.1.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg><span>GitHub</span>
-          </a>
-        </nav>
-      </header>
-      <div class="wrap hero-body">
-        <div class="intro">
-          <div class="eyebrow">Agent 研发负责人 <i></i> 后端技术负责人</div>
-          <h1 id="intro">让 <em>Agent</em><br>成为值班搭档<span>。</span></h1>
-          <p>我独立开发了 Shopee 供应链值班机器人 DoD。<br>DoD 单月服务 <strong>537 名员工</strong>，处理 <strong>1.52 万轮交互</strong>。<br>对照人工处理结论，11 月排障准确率为 <strong>87.6%</strong>。</p>
-          <div class="actions"><a href="#work" class="primary">查看项目复盘 <span aria-hidden="true">↓</span></a><a class="secondary" href="#talks">全部分享 <sup>05</sup> <span aria-hidden="true">→</span></a></div>
+    <section id="top" class="hero" aria-label="钟威的项目与经历">
+      <div class="hero-stage">
+        <header class="wrap">
+          <a class="brand" href="#top"><img src="assets/beacon.svg" alt="" width="36" height="40">钟威 <span>WEI ZHONG</span></a>
+          <nav aria-label="主导航">
+            <a href="#about">关于我</a><a href="#work">项目复盘</a><a href="#talks">技术分享</a>
+            <a class="git" href="https://github.com/tangyouyou/share" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看分享仓库">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2 1.9-.5 4-.5 5.9 0C17.2 4.9 18.2 5.2 18.2 5.2c.6 1.6.3 2.8.1 3.1.8.9 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg><span>GitHub</span>
+            </a>
+          </nav>
+        </header>
+        <div class="wrap hero-body">
+          <div class="intro" data-story="home">
+            <div class="eyebrow">后端技术负责人 <i></i> 11 年研发经验</div>
+            <h1 id="intro">从跨境物流<br>到值班 <em>Agent</em></h1>
+            <p>我在 Shopee 带过 <strong>6 人研发团队</strong>，负责跨境物流下单与调度。2026 年，我从零开始，独立设计并开发了 <strong>DoD</strong>，让值班同事能在群里发起跨系统调查。</p>
+            <div class="actions"><a class="primary" href="#dod" data-explore>看 DoD 复盘 <span aria-hidden="true">→</span></a><a class="secondary" href="#team" data-explore>我带的团队 <span aria-hidden="true">→</span></a></div>
+          </div>
+          <div class="intro story" data-story="dod" hidden>
+            <a class="back" href="#top">← 返回简介</a>
+            <div class="eyebrow">DoD <i></i> 独立设计与开发</div>
+            <h2>下单超时了，<br>订单怎么还在？</h2>
+            <p>接口报错，订单却已写入数据库。DoD 沿着代码找到了原因。订单先提交，随后发送消息才超时。下游有没有收到消息，还得另查。</p>
+            <p>模型决定<strong>下一步查什么</strong>。我用程序控制工具权限、校验报告并投递到群里。</p>
+            <div class="actions"><a class="primary" href="#dod">读完整复盘 <span aria-hidden="true">↓</span></a><a class="secondary" href="assets/dod-entropy-60s.mp4" data-film><span class="play" aria-hidden="true"></span>看 60 秒短片</a></div>
+          </div>
+          <div class="intro story" data-story="mysql" hidden>
+            <a class="back" href="#top">← 返回简介</a>
+            <div class="eyebrow">MySQL <i></i> 跨业务线专项统筹</div>
+            <h2>数据归档了，<br>磁盘空间释放了吗？</h2>
+            <p>我统筹 4 条业务线、百余人参与的专项。不同团队分头做归档、压缩和碎片清理，我用<strong>实际回收的磁盘空间</strong>统一验收标准。</p>
+            <p>对有操作依赖的库，我排好顺序，由 DBA 依次执行。每周复盘时，我们逐库核对回收进度。</p>
+            <div class="actions"><a class="primary" href="#mysql">读治理复盘 <span aria-hidden="true">↓</span></a><a class="secondary" href="mysql-storage.html">看原始分享 <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="intro story" data-story="checkout" hidden>
+            <a class="back" href="#top">← 返回简介</a>
+            <div class="eyebrow">Checkout <i></i> 11 国大促保障</div>
+            <h2>大促高峰，如何<br>减少 CPU 用量？</h2>
+            <p>我连续 4 年负责 11 国月度大促保障。优化容量时，我从每笔订单都会触发的远程调用入手。</p>
+            <p>把地址和服务范围查询前置到入口 SDK，省去两类下游调用，再通过多轮压测验证容量。</p>
+            <div class="actions"><a class="primary" href="#checkout">读保障复盘 <span aria-hidden="true">↓</span></a><a class="secondary" href="checkout-stability.html">看原始分享 <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="intro story" data-story="team" hidden>
+            <a class="back" href="#top">← 返回简介</a>
+            <div class="eyebrow">团队管理 <i></i> Shopee</div>
+            <h2>带 6 人研发团队，<br>负责跨境物流服务</h2>
+            <p>团队负责物流下单、物理调度和基础服务。我制定团队目标、把关技术方案、跟进项目交付，也负责培养组员。</p>
+            <p>连续两年，我辅导组员<strong>晋升 P6</strong>。</p>
+            <div class="actions"><a class="primary" href="#team">看带队经历 <span aria-hidden="true">↓</span></a><a class="secondary" href="#mysql" data-explore>跨团队治理 <span aria-hidden="true">→</span></a></div>
+          </div>
         </div>
-      </div>
-      <div id="map" role="group" aria-label="四座岛屿，五份技术分享">
-        <div id="scene" aria-hidden="true">
-          <a tabindex="-1" href="dod-agent-harness.html#1"></a>
-          <a tabindex="-1" href="checkout-stability.html"></a>
-          <a tabindex="-1" href="mysql-storage.html"></a>
-          <a tabindex="-1" href="LLM%E3%80%81RAG%20%E4%B8%8E%20Agent%20%E5%8E%9F%E7%90%86%E5%85%A5%E9%97%A8.html#1"></a>
+        <div id="map" role="group" aria-label="四座岛屿，探索项目和团队经历">
+          <div id="scene" aria-hidden="true">
+            <a tabindex="-1" data-explore href="#dod"></a>
+            <a tabindex="-1" data-explore href="#checkout"></a>
+            <a tabindex="-1" data-explore href="#mysql"></a>
+            <a tabindex="-1" data-explore href="#team"></a>
+          </div>
+          <div class="pin mainpin" data-id="dod"><a href="#dod" data-explore>DoD 值班 Agent</a></div>
+          <div class="pin" data-id="checkout"><a href="#checkout" data-explore>11 国大促</a></div>
+          <div class="pin" data-id="mysql"><a href="#mysql" data-explore>存储治理</a></div>
+          <div class="pin" data-id="team"><a href="#team" data-explore>团队培养</a></div>
         </div>
-        <div class="pin mainpin" data-id="dod">
-          <a href="dod-agent-harness.html#1" aria-label="DoD 值班机器人的 Agent Harness">DoD Harness</a>
-          <a href="Supply%20Chain%20Dod%20bot%20%E6%9E%B6%E6%9E%84.html#1" aria-label="DoD 值班机器人架构">架构</a>
-        </div>
-        <div class="pin" data-id="checkout"><a href="checkout-stability.html" aria-label="Checkout 大促稳定性保障">Checkout 大促</a></div>
-        <div class="pin" data-id="mysql"><a href="mysql-storage.html">MySQL 存储优化</a></div>
-        <div class="pin" data-id="llm"><a href="LLM%E3%80%81RAG%20%E4%B8%8E%20Agent%20%E5%8E%9F%E7%90%86%E5%85%A5%E9%97%A8.html#1" aria-label="LLM、RAG 与 Agent 原理入门">LLM 与 Agent</a></div>
       </div>
       <div class="wrap hero-foot">
-        <dl class="facts">
-          <div><dt>DoD 覆盖业务线</dt><dd>4 <span>条</span></dd></div>
-          <div><dt>大促保障覆盖</dt><dd>11 <span>国</span></dd></div>
-          <div><dt>MySQL 存储减少</dt><dd>4.6 <span>PB</span></dd></div>
+        <dl class="facts" data-foot="home" aria-label="DoD 使用与评测">
+          <div><dt>DoD 单月用户</dt><dd>537 <span>人</span></dd></div>
+          <div><dt>单月交互</dt><dd>1.52 <span>万轮</span></dd></div>
+          <div><dt>11 月与人工结论一致率</dt><dd>87.6<span>%</span></dd></div>
         </dl>
-        <div class="hint"><span>点击岛屿，打开分享</span><button id="motion" hidden aria-label="暂停动画" title="暂停动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/><path d="M7 4 20 12 7 20z"/></svg></button></div>
+        <div class="readings" data-foot="dod" hidden>
+          <div class="choices" role="group" aria-label="DoD 分享选读">
+            <button aria-pressed="true" aria-controls="evolution">三代架构</button>
+            <button aria-pressed="false" aria-controls="evaluation">评测方法</button>
+            <button aria-pressed="false" aria-controls="experiment">被否决的方案</button>
+          </div>
+          <p id="evolution">从提示词规定流程，到程序切分阶段，再到模型自主调查。 <a href="dod-agent-harness.html#9">读第 9 页 ↗</a></p>
+          <p id="evaluation" hidden>先查错判和遗漏的证据，再换题复测，最后比耗时和成本。 <a href="dod-agent-harness.html#14">读第 14 页 ↗</a></p>
+          <p id="experiment" hidden>预读后，平均工具回合从 20.5 增至 26。每组仅两次，我暂时关闭了默认预读。 <a href="dod-agent-harness.html#39">读第 39 页 ↗</a></p>
+        </div>
+        <dl class="facts" data-foot="mysql" hidden>
+          <div><dt>治理前</dt><dd>8.4 <span>PB</span></dd></div>
+          <div><dt>治理后</dt><dd>3.8 <span>PB</span></dd></div>
+          <div><dt>存储占用减少</dt><dd>4.6 <span>PB</span></dd></div>
+        </dl>
+        <dl class="facts" data-foot="checkout" hidden>
+          <div><dt>核心数变化（万核）</dt><dd>4.3 → 2.5</dd></div>
+          <div><dt>CPU 目标利用率</dt><dd>60<span>%</span></dd></div>
+          <div><dt>下单 SLA 目标</dt><dd>99.9<span>%</span></dd></div>
+        </dl>
+        <div class="early" data-foot="team" hidden>
+          <strong>更早的一次带队经历</strong>
+          <p>在我主良缘，我起初独立开发网站和 App，随后用两年时间组建了十余人的技术团队。</p>
+        </div>
+        <div class="hint"><span>点击岛屿，了解我的经历</span><button id="motion" hidden aria-label="暂停动画" title="暂停动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/><path d="M7 4 20 12 7 20z"/></svg></button></div>
       </div>
     </section>
 
     <section class="section inner" id="work" aria-labelledby="work-title">
-      <div class="section-heading"><div class="overline">Selected work</div><h2 id="work-title">项目中的技术决策</h2></div>
+      <div class="section-heading"><div class="overline">Selected work</div><h2 id="work-title">项目复盘与团队经历</h2></div>
       <details id="dod" open>
-        <summary><span class="num">01</span><h3>供应链 OnCall Agent</h3><span class="outcome">平均调查耗时减半</span></summary>
+        <summary><span class="num">01</span><h3>从 0 到 1 搭建 DoD 值班 Agent</h3><span class="outcome">独立设计与开发 · 覆盖 4 条业务线</span></summary>
         <div class="case">
           <div class="figure">
-            <p>与人工处理结论一致率</p><b>39.2<span>%</span> → 87.6<span>%</span></b>
-            <small>11 月，以人工处理记录为对照</small>
+            <p>与人工处理结论一致率</p>
+            <b>39.2<span>%</span> → 87.6<span>%</span></b>
+            <small>11 月将 DoD 最终判断与人工处理记录逐一对照。</small>
             <figure class="progress" aria-label="三个阶段的平均调查耗时依次为 15.6、10.2 和 7.8 分钟">
               <figcaption>平均调查耗时（分钟）</figcaption>
               <div><i style="--bar:78%"></i>15.6</div>
               <div><i style="--bar:51%"></i>10.2</div>
               <div><i style="--bar:39%"></i>7.8</div>
             </figure>
+            <a class="film" href="assets/dod-entropy-60s.mp4" data-film><span class="play" aria-hidden="true"></span>播放《熵减》 <time datetime="PT1M">01:00</time></a>
+            <div class="measure"><strong>结论一致与定位命中</strong><p>另一项统计关注排查方向和关键证据，命中其中一项即计入。11 月 142 例中命中 129 例（90.8%）。<a href="dod-agent-harness.html#42">查看定位统计 ↗</a></p></div>
           </div>
           <div class="decision">
-            <h4>同样的答复时限，怎样让模型多验证一步？</h4>
-            <p>值班调查要跨系统查日志、监控和数据。工具等得越久，模型能用来核对证据的时间就越少。我把常用材料提前取回，长文档按需读取，并让工具明确区分查询失败、数据缺失和真实的零值。</p>
-            <p>我用生产链路复测真实问题，把每一步取证和最终结论与人工记录对照。如果结论有偏差，就沿着执行记录回看模型拿到了哪些材料、调用了哪些工具，定位问题后再调整。</p>
-            <p>调查还要经得起服务重启。任务受理后先持久化，执行前校验任务归属。投递结果不明时，先核对发件箱记录和消息状态，降低重复发送的风险。</p>
-            <aside><strong>DoD 的下一步</strong>计划接入应急会议的实时语音转写，补全群聊里缺失的线索。私聊助手已在 PM 团队试用，定时巡检已能主动推送，接下来会尝试由关键事件触发提醒。</aside>
-            <a class="inline" href="dod-agent-harness.html#1">阅读 Agent Harness 设计 ↗</a>
-            <a class="inline" href="Supply%20Chain%20Dod%20bot%20%E6%9E%B6%E6%9E%84.html#1">看完整架构 ↗</a>
-          </div>
-        </div>
-      </details>
-      <details id="checkout">
-        <summary><span class="num">02</span><h3>Checkout 大促保障</h3><span class="outcome">流量增长 23%，少用 1.8 万核</span></summary>
-        <div class="case">
-          <div class="figure"><p>下单服务 SLA 目标</p><b>99.9<span>%</span></b><small>连续 4 年，覆盖 11 国月度大促</small></div>
-          <div class="decision">
-            <h4>高峰流量还在上涨，怎样减少 CPU 用量？</h4>
-            <p>集群 CPU 利用率目标为 60%，下单可用性要求达到 99.9%。我先缩短请求链路，把高频地址和服务范围查询前置到入口 SDK，省去对应的下游 RPC，再将循环调用改为批量请求，配合缓存和 Go 运行时调优。</p>
-            <p>我根据流量冲击划分大促等级。最高级别提前八周准备，通过三轮容量评估与压测验证方案，再组织演练和现场值班。最终业务流量增长 23%，核心数减少 1.8 万。</p>
-            <a class="inline" href="checkout-stability.html">查看大促保障方案 ↗</a>
+            <h4>群里一句“帮忙看下”，怎么变成可复核的判断？</h4>
+            <p>一笔 NSS 订单，接口报错，库里却有记录。单看任何一处都容易误判。沿着下单代码才能解释两件事为什么能同时发生。订单主记录先提交，随后同步发送 Kafka 消息超时。至于履约是否开始，还要查下游。</p>
+            <p>从 2026 年 4 月起，我独立设计并开发了 DoD。产品、研发、测试和业务同事都可以在群里发起调查，接着追问。DoD 单月服务 537 名员工，处理 1.52 万轮交互。</p>
+            <h4>三代架构，逐步把调查决策交给模型</h4>
+            <ol class="evolution">
+              <li><strong>把流程写进提示词。</strong>最初我规定调查阶段，强制把日志、数据库和代码搜索委派给子 Agent。换模型时，委派请求直接报错。</li>
+              <li><strong>由程序切分阶段。</strong>我把初报与深挖拆开，分阶段开放能力，冻结已交付的初报。实际线上流程长期只跑到第一阶段。</li>
+              <li><strong>让模型沿证据继续查。</strong>现在由模型选下一步，慢查询转到后台，等待时可以查别的线索。程序控制权限、校验报告、负责投递。</li>
+            </ol>
+            <h4>一次被我否决的优化</h4>
+            <p>我试过提前读入高频资料，想减少后续查询。9 月的同题实验中，平均工具回合反而从 20.5 增至 26。我把这项预读默认关闭，保留按需读取。每组仅跑两次，结果只用于探索，不能推算线上收益。</p>
+            <p>验证其他改动时，我先看错误结论有没有增加，再检查原来能找到的证据是否还在。换新题复测后，最后才比较时间和成本。</p>
+            <aside><strong>下一步</strong>私聊助手已在产品团队试用，定时巡检也能主动推送。接下来，我计划让异常事件触发排查，并用应急会议转写补齐群聊里缺失的上下文。</aside>
+            <div class="refs" aria-label="Agent Harness 重点页">
+              <a href="dod-agent-harness.html#6">订单案例 · 06</a>
+              <a href="dod-agent-harness.html#9">三代架构 · 09</a>
+              <a href="dod-agent-harness.html#14">评测方法 · 14</a>
+              <a href="dod-agent-harness.html#39">实验取舍 · 39</a>
+            </div>
+            <a class="inline" href="dod-agent-harness.html#1">读完整 Harness 分享 ↗</a>
+            <a class="inline" href="Supply%20Chain%20Dod%20bot%20%E6%9E%B6%E6%9E%84.html#4">看请求如何回到群里 · 04 ↗</a>
           </div>
         </div>
       </details>
       <details id="mysql">
-        <summary><span class="num">03</span><h3>MySQL 存储治理</h3><span class="outcome">存储占用从 8.4 PB 降至 3.8 PB</span></summary>
+        <summary><span class="num">02</span><h3>跨业务线 MySQL 存储治理</h3><span class="outcome">4 条业务线 · 8.4 PB 降至 3.8 PB</span></summary>
         <div class="case">
-          <div class="figure"><p>参与治理的业务线</p><b>4 <span>条</span></b><small>超过 100 人共同参与</small></div>
+          <div class="figure">
+            <p>实际减少的存储占用</p><b>4.6 <span>PB</span></b>
+            <small>2025 年 9 月至 2026 年 3 月<br>我统筹专项，百余人共同参与。</small>
+          </div>
           <div class="decision">
-            <h4>百余人并行优化，怎样知道磁盘空间真的释放了？</h4>
-            <p>归档的数据量和实际释放的磁盘空间有差距。我把存储占用拆成五个变量，让各业务线能用同一套指标选择优化方案。</p>
-            <aside>存储占用 ≈（在线行数 × 平均行宽 × 副本数）÷（压缩比 × 空间利用率）</aside>
-            <p>团队并行推进归档、压缩、碎片清理和主从切换。对于有依赖的数据库，我明确操作顺序，由 DBA 按序执行。每周复盘各项任务实际回收的空间，最终存储占用从 8.4 PB 降至 3.8 PB。</p>
-            <a class="inline" href="mysql-storage.html">阅读 MySQL 存储优化分享 ↗</a>
+            <h4>归档了多少数据，能说明节省了多少空间吗？</h4>
+            <p>数据归档后，磁盘上还可能留着碎片。我把存储占用拆成五个变量，让各条业务线能判断，哪个环节最值得先做。</p>
+            <aside class="formula">存储占用 ≈（在线行数 × 平均行宽 × 副本数）÷（压缩比 × 空间利用率）</aside>
+            <h4>哪些工作可以并行，哪些必须排好顺序？</h4>
+            <p>各业务线并行推进归档、编码压缩和碎片清理。针对 JSON 转 Protobuf，配套建设统一 SDK，做协议兼容校验和数仓适配。涉及主从切换和操作依赖的数据库，由我明确顺序，DBA 依次执行。</p>
+            <p>每周复盘，我把各项任务的进度与磁盘实际回收量放在一起看。最终，团队把存储占用从 8.4 PB 降到了 3.8 PB。</p>
+            <a class="inline" href="mysql-storage.html">阅读存储优化分享 ↗</a>
+          </div>
+        </div>
+      </details>
+      <details id="checkout">
+        <summary><span class="num">03</span><h3>Checkout 大促保障与资源优化</h3><span class="outcome">连续 4 年 · 覆盖 11 国</span></summary>
+        <div class="case">
+          <div class="figure"><p>核心数（万核）</p><b>4.3 → 2.5</b><small>集群 CPU 利用率目标 60%<br>下单 SLA 目标 99.9%</small></div>
+          <div class="decision">
+            <h4>如何在保障高峰下单的同时，从 4.3 万核降到 2.5 万核？</h4>
+            <p>我连续 4 年负责 11 国月度大促保障。为了减少每笔下单的开销，我先缩短请求链路，把高频地址和服务范围查询前置到入口 SDK，省去对应的下游 RPC。再把循环调用改为批量请求，配合分级缓存和 Go 运行时调优。</p>
+            <h4>把保障工作提前到大促前八周</h4>
+            <p>我按流量冲击把大促分为 P0 到 P3。最高级别的活动提前 8 周启动准备，完成 3 轮容量评估与压测。我组织团队排查数据库主键上限、缓存热键、连接池、超时重试和队列分区等风险，再安排演练和现场值班。</p>
+            <a class="inline" href="checkout-stability.html">查看大促保障方案 ↗</a>
+          </div>
+        </div>
+      </details>
+      <details id="team">
+        <summary><span class="num">04</span><h3>团队建设与人才培养</h3><span class="outcome">带过 6 人研发团队 · 连续两年辅导组员晋升 P6</span></summary>
+        <div class="case">
+          <div class="figure"><p>Shopee 研发团队</p><b>6 <span>人</span></b><small>跨境物流下单、物理调度与基础服务</small></div>
+          <div class="decision">
+            <h4>从自己写代码到组建团队</h4>
+            <p>在我主良缘，最初的网站和 App 由我独立开发。随后我开始组建技术团队，两年内扩展到十余人，支撑 200 万注册用户和日均 2,000 万次页面访问。</p>
+            <h4>在 Shopee，交付项目也培养工程师</h4>
+            <p>作为组长，我带过 6 人研发团队，负责制定团队目标、把关技术方案和管理项目进度。人员培养也是我的职责，连续两年，我辅导组员晋升 P6。</p>
+            <p>跨业务线专项需要另一种协作方式。在存储治理中，我和其他业务线、DBA 一起明确了可并行的任务、操作依赖和验收标准。</p>
+            <a class="inline" href="#mysql">回看四条业务线如何协作 ↑</a>
           </div>
         </div>
       </details>
     </section>
-
     <section id="talks" aria-labelledby="list-title">
       <div class="inner section">
         <div class="section-heading"><div class="overline">Talks &amp; Notes</div><h2 id="list-title">技术分享</h2></div>
-        <a class="talk" href="dod-agent-harness.html#1"><span class="num">01</span><strong>DoD 值班机器人的 Agent Harness</strong><span>从一次查错数据库的调查谈起</span><small>HTML</small></a>
-        <a class="talk" href="Supply%20Chain%20Dod%20bot%20%E6%9E%B6%E6%9E%84.html#1"><span class="num">02</span><strong>DoD 值班机器人架构</strong><span>一次 P0 告警如何从受理走到结论投递</span><small>HTML</small></a>
-        <a class="talk" href="checkout-stability.html"><span class="num">03</span><strong>Checkout 大促稳定性保障</strong><span>高峰流量下的容量评估、压测和演练</span><small>PPTX</small></a>
-        <a class="talk" href="mysql-storage.html"><span class="num">04</span><strong>MySQL 存储优化</strong><span>从成本拆解到空间回收验收</span><small>PDF</small></a>
-        <a class="talk" href="LLM%E3%80%81RAG%20%E4%B8%8E%20Agent%20%E5%8E%9F%E7%90%86%E5%85%A5%E9%97%A8.html#1"><span class="num">05</span><strong>LLM、RAG 与 Agent 原理入门</strong><span>用同一个例子理解检索、推理和行动</span><small>HTML</small></a>
+        <a class="talk" href="dod-agent-harness.html#1"><span class="num">01</span><strong>DoD 值班机器人的 Agent Harness</strong><span>为什么预读资料反而增加了工具回合？</span><small>HTML</small></a>
+        <a class="talk" href="Supply%20Chain%20Dod%20bot%20%E6%9E%B6%E6%9E%84.html#1"><span class="num">02</span><strong>DoD 值班机器人架构</strong><span>一条调查请求怎样回到发起它的群里？</span><small>HTML</small></a>
+        <a class="talk" href="checkout-stability.html"><span class="num">03</span><strong>Checkout 大促稳定性保障</strong><span>如何为大促高峰预留容量？</span><small>PPTX</small></a>
+        <a class="talk" href="mysql-storage.html"><span class="num">04</span><strong>MySQL 存储优化</strong><span>为什么归档量和空间回收量不同？</span><small>PDF</small></a>
+        <a class="talk" href="LLM%E3%80%81RAG%20%E4%B8%8E%20Agent%20%E5%8E%9F%E7%90%86%E5%85%A5%E9%97%A8.html#1"><span class="num">05</span><strong>LLM、RAG 与 Agent 原理入门</strong><span>什么时候检索，什么时候调用工具？</span><small>HTML</small></a>
       </div>
     </section>
 
     <section id="about" class="section inner" aria-labelledby="about-title">
       <div class="section-heading"><div class="overline">About me</div><h2 id="about-title">钟威</h2><p>云南大学 · 信息安全</p></div>
       <div class="bio">
-        <h3>11 年后端研发，从独立开发到带队交付</h3>
-        <p>我最早独立开发网站和 App，随后组建了十余人的技术团队。在美图、阿里巴巴和网龙，我做过直播服务、企业应用和分布式任务调度。</p>
-        <p>2021 年加入 Shopee 后，我带过 6 人研发团队，负责跨境物流下单和调度服务，制定团队目标、把关技术方案，连续两年辅导组员晋升 P6。2026 年起，我独立负责 DoD 的设计与开发，让产品、研发、测试和业务同事都能在群聊中发起排障调查。</p>
+        <h3>11 年后端研发，从跨境物流到值班 Agent</h3>
+        <p>我从独立开发网站和 App 起步，组建过十余人的技术团队。之后在美图、阿里巴巴和网龙，做过直播服务、企业应用和分布式任务调度。</p>
+        <p>2021 年加入 Shopee 后，我负责跨境物流下单、调度和基础服务，带过 6 人研发团队，也统筹过跨业务线的存储治理。2026 年，我开始独立设计和开发供应链值班 Agent DoD。</p>
+        <a class="inline" href="#team">团队建设与培养 ↑</a>
         <a class="inline" href="https://github.com/tangyouyou" target="_blank" rel="noopener noreferrer">在 GitHub 上找到我 ↗</a>
       </div>
     </section>
   </main>
   <footer class="inner"><span>© 2026 钟威 · Wei Zhong</span><a href="#top">回到海岛 ↑</a></footer>
+  <dialog id="film" aria-label="DoD 宣传片《熵减》">
+    <video controls playsinline preload="none" aria-label="《熵减》中文旁白版"></video>
+    <form method="dialog"><button aria-label="关闭视频">×</button></form>
+    <p hidden>暂时无法播放，请<a href="assets/dod-entropy-60s.mp4">直接打开视频</a>。</p>
+  </dialog>
 </body>
 </html>

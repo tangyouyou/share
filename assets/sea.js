@@ -114,7 +114,7 @@
     ['dod',.43,.527,3.36,.9],
     ['checkout',.192,.272,2.35,.68],
     ['mysql',.79,.358,2.49,.69],
-    ['llm',.68,.791,2.49,.72]
+    ['team',.68,.791,2.49,.72]
   ];
   const onSea=(u,v)=>V((u-.5)*W,0,(v-.5)*H/sin);
   function outline(g,rx,rz,y,color,opacity,phase=0){
@@ -305,7 +305,7 @@
   cabin(hill,-.91,.43,.68,-.42,'#4175a2');
   tree(hill,-1.36,0,-.44,.92);tree(hill,-.87,0,-.82,.56);tree(hill,1.35,0,.43,.67);tree(hill,1,0,-.77,.74);
   fence(hill,1.77,.61,1.92,6);
-  jetty(groups.get('llm').root,2.54,-1.32,10);
+  jetty(groups.get('team').root,2.54,-1.32,10);
   for(const g of groups.values())g.solid=bake(g.root);
 
   // Short, broken highlights and reefs make the negative space read as water.
@@ -346,9 +346,9 @@
   const point=groups.get('dod').root.position.clone().add(V(-.22,5.22,-.31));
   const lamp=glow(2.54);lamp.position.copy(point).add(V(0,.33,.56));
   const signals=[];
-  for(const [id,dx,y,dz,arch] of [['checkout',-.66,3.26,-.22,1.7],['mysql',0,3.43,-.46,3.9],['llm',.58,2.9,.18,2.6]]){
+  for(const [id,dx,y,dz,arch] of [['checkout',-.66,3.26,-.22,1.7],['mysql',0,3.43,-.46,3.9],['team',.58,2.9,.18,2.6]]){
     const end=groups.get(id).root.position.clone().add(V(dx,y,dz));
-    const curve=new T.QuadraticBezierCurve3(point,point.clone().lerp(end,.54).add(V(id==='llm'?3:0,arch,0)),end);
+    const curve=new T.QuadraticBezierCurve3(point,point.clone().lerp(end,.54).add(V(id==='team'?3:0,arch,0)),end);
     path(curve,'#fffbdd',100,0,.97);
     path(new T.QuadraticBezierCurve3(point,curve.v1.clone().add(V(.23,-.4,0)),end),'#ffedcb',.095,.14,.88);
     signals.push({curve,sprite:glow(.82)});
@@ -423,7 +423,7 @@
     else if(!disposed){cx=cy=0;draw()}
   }
   function resize(){
-    if(disposed)return;
+    if(disposed||!map.clientWidth||!map.clientHeight)return;
     renderer.setPixelRatio(Math.min(Math.max(1.5,window.devicePixelRatio||1),2));
     renderer.setSize(Math.round(map.clientWidth),Math.round(map.clientHeight),false);
     renderer.shadowMap.needsUpdate=true;

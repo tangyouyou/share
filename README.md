@@ -2,9 +2,9 @@
 
 [打开钟威的技术作品集](https://tangyouyou.github.io/share/)
 
-四个主题收录五份分享。点击灯塔可阅读 DoD 的 Agent Harness 设计，旁边的架构入口展示一次值班调查的完整流程。其他三座岛分别介绍 Checkout 大促保障、MySQL 存储优化和 LLM 与 Agent 原理。
+首页的四座岛分别介绍我独立开发 [DoD 值班 Agent](https://tangyouyou.github.io/share/#island-dod)、负责 [11 国大促保障](https://tangyouyou.github.io/share/#island-checkout)、统筹 [MySQL 存储治理](https://tangyouyou.github.io/share/#island-mysql) 和[带团队](https://tangyouyou.github.io/share/#island-team)的经历。点击岛屿可以先看项目中的关键决策，再读[完整复盘](https://tangyouyou.github.io/share/#work)或浏览[五份技术分享](https://tangyouyou.github.io/share/#talks)。
 
-本地可直接在浏览器打开 `index.html`。不支持 WebGL 的设备也能通过静态地图和文字目录访问全部分享。3D 场景使用本地 [Three.js](assets/three.LICENSE.txt)。
+本地可直接在浏览器打开 `index.html`。3D 场景使用本地 [Three.js](assets/three.LICENSE.txt)。不支持 WebGL 的设备会显示静态地图，仍可打开项目和分享。首页与 Harness 演示文稿共用[一分钟短片《熵减》](assets/dod-entropy-60s.mp4)，点击播放时才加载视频。
 
 ## 分享主题
 
@@ -36,4 +36,4 @@
 
 [在浏览器中查看 DoD 值班机器人的 Agent Harness](https://tangyouyou.github.io/share/dod-agent-harness.html#1)
 
-从一次 UAT 错库调查出发，讲解值班机器人怎样选择取证工具、管理会话上下文、交付调查结果，以及怎样用执行记录评估改动。
+从下单超时、订单却已写入的案例出发，介绍[三代调查架构](https://tangyouyou.github.io/share/dod-agent-harness.html#9)、[评测方法](https://tangyouyou.github.io/share/dod-agent-harness.html#14)和[决定关闭资料预读的实验](https://tangyouyou.github.io/share/dod-agent-harness.html#39)。
